@@ -38,7 +38,7 @@ export function FirstPurchaseDiscount() {
     <Dialog open={open} onOpenChange={(next) => { if (!next) close(); }}>
       <DialogContent className="grid max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-none md:grid-cols-2">
         <DialogTitle className="sr-only">
-          Acesso antecipado às novidades — {STORE_NAME}
+          Acesso antecipado às novidades: {STORE_NAME}
         </DialogTitle>
 
         {/* Imagem editorial */}
