@@ -16,7 +16,7 @@ export const categories: Category[] = [
     slug: "amiri",
     name: "Amiri",
     description: "Peças Amiri importadas.",
-    image: "/__l5e/assets-v1/f36a034e-3e9d-409a-a0b3-3e4c1e01fc5e/amiri-01.jpg",
+    image: "/produtos/amiri/1.webp",
   },
   {
     id: "02",

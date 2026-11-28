@@ -18,8 +18,7 @@
   "Óculos Blue Blocker": [
     "/produtos/oculos-blue-blocker/1.webp",
     "/produtos/oculos-blue-blocker/2.webp",
-    "/produtos/oculos-blue-blocker/3.webp",
-    "/produtos/oculos-blue-blocker/4.webp"
+    "/produtos/oculos-blue-blocker/3.webp"
   ],
   "Acessórios": [
     "/produtos/acessorios/1.webp",
@@ -38,7 +37,13 @@
     "/produtos/tenis/7.webp",
     "/produtos/tenis/8.webp",
     "/produtos/tenis/9.webp",
-    "/produtos/tenis/10.webp"
+    "/produtos/tenis/10.webp",
+    "/produtos/tenis/11.webp",
+    "/produtos/tenis/12.webp",
+    "/produtos/tenis/13.webp",
+    "/produtos/tenis/14.webp",
+    "/produtos/tenis/15.webp",
+    "/produtos/tenis/16.webp"
   ],
   "Birkenstocks": [
     "/produtos/birkenstocks/1.webp",
@@ -59,7 +64,6 @@
     "/produtos/birkenstocks/16.webp",
     "/produtos/birkenstocks/17.webp"
   ],
-  "Camisetas de time": [],
   "VILEBREQUIN": [],
   "F1": [
     "/produtos/f1/1.webp",
@@ -75,7 +79,6 @@
     "/produtos/polo-ralph-lauren/7.webp",
     "/produtos/polo-ralph-lauren/8.webp"
   ],
-  "Casa Blanca": [],
   "Bonés": [
     "/produtos/bones/1.webp",
     "/produtos/bones/2.webp",
@@ -114,7 +117,15 @@
     "/produtos/off-white/1.webp",
     "/produtos/off-white/2.webp",
     "/produtos/off-white/3.webp",
-    "/produtos/off-white/4.webp"
+    "/produtos/off-white/4.webp",
+    "/produtos/off-white/5.webp"
   ],
-  "Amiri": []
+  "Amiri": [
+    "/produtos/amiri/1.webp",
+    "/produtos/amiri/2.webp",
+    "/produtos/amiri/3.webp",
+    "/produtos/amiri/4.webp",
+    "/produtos/amiri/5.webp",
+    "/produtos/amiri/6.webp"
+  ]
 }
