@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Container } from "@/components/ui/Container";
 import { CNPJ, EMAIL_PRIVACIDADE, RAZAO_SOCIAL, STORE_NAME } from "@/lib/constants";
 
@@ -21,19 +21,19 @@ function PoliticaPrivacidadePage() {
         <p className="mt-4 text-sm text-muted-foreground">Última atualização: 07/11/2026</p>
       </header>
 
-      <div className="prose prose-invert mt-12 max-w-3xl space-y-6 text-muted-foreground">
-        <p>A privacidade e a segurança dos seus dados são nossa prioridade. Esta política de privacidade descreve como a {STORE_NAME} coleta, usa e protege as suas informações pessoais de acordo com a Lei Geral de Proteção de Dados (LGPD).</p>
-        
-        <h2 className="text-lg text-foreground font-medium mt-10">1. Coleta de Informações</h2>
-        <p>Como nosso modelo de negócios opera sem carrinho de compras (pedidos diretamente no WhatsApp), coletamos apenas as informações estritamente necessárias para o seu atendimento, como seu número de telefone (quando você entra em contato), histórico de conversas para melhorar o suporte e dados básicos de navegação no site (Analytics).</p>
+      <div className="mt-12 max-w-3xl space-y-8 text-sm font-light leading-relaxed text-zinc-700">
+        <p>
+          A privacidade e a segurança dos seus dados são nossa prioridade. Esta política de privacidade descreve como a {STORE_NAME} coleta, usa e protege as suas informações pessoais de acordo com a Lei Geral de Proteção de Dados (LGPD).
+        </p>
 
-        <h2 className="text-lg text-foreground font-medium mt-10">2. Uso das Informações</h2>
-        <p>As informações coletadas são utilizadas exclusivamente para:</p>
-        <ul className="list-disc pl-5 space-y-2">
-          <li>Prestar atendimento personalizado através do WhatsApp.</li>
-          <li>Fornecer orçamentos e finalizar transações comerciais.</li>
-          <li>Melhorar nosso catálogo e entender as preferências dos clientes via métricas anonimizadas (Google Analytics).</li>
-        </ul>
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold uppercase tracking-wider text-zinc-950">
+            1. Coleta de Informações
+          </h2>
+          <p>
+            Como nosso modelo de operação atua com foco em atendimento personalizado direto no WhatsApp, coletamos apenas as informações estritamente necessárias para o seu atendimento, como seu número de telefone (quando você entra em contato), histórico de conversas para suporte e dados anônimos de navegação no site (Analytics).
+          </p>
+        </section>
 
         <h2 className="text-lg text-foreground font-medium mt-10">3. Compartilhamento de Dados</h2>
         <p>Nós não vendemos, alugamos ou compartilhamos suas informações pessoais com terceiros para fins de marketing. Seus dados podem ser compartilhados com parceiros logísticos exclusivamente para a entrega dos produtos. Os dados de navegação, quando você aceita os cookies analíticos, são tratados pelo Google (Google Analytics), que pode armazená-los fora do Brasil, e o site é hospedado em provedor de nuvem no exterior. Isso configura transferência internacional de dados (LGPD, art. 33).</p>

@@ -1,5 +1,4 @@
-﻿import { useEffect } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { X, Minus, Plus, Trash2, ShoppingBag, MessageCircle, ArrowRight } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { formatPrice } from "@/lib/format";
@@ -18,7 +17,6 @@ export function QuoteDrawer() {
     getWhatsAppCheckoutUrl,
   } = useQuoteCart();
 
-  // Trava o scroll da página enquanto o drawer estiver aberto
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -36,23 +34,23 @@ export function QuoteDrawer() {
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-300"
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity animate-in fade-in duration-300"
         onClick={closeCart}
         aria-hidden="true"
       />
 
-      {/* Painel lateral */}
+      {/* Painel lateral estilo Farfetch/SSENSE */}
       <aside
         role="dialog"
         aria-label="Sacola de Cotação"
         aria-modal="true"
-        className="relative z-50 flex h-full w-full max-w-md flex-col border-l border-white/[0.08] bg-[#09090b] text-zinc-100 shadow-2xl animate-in slide-in-from-right duration-300"
+        className="relative z-50 flex h-full w-full max-w-md flex-col border-l border-zinc-200 bg-white text-zinc-900 shadow-2xl animate-in slide-in-from-right duration-300"
       >
         {/* Header */}
-        <header className="flex h-16 items-center justify-between border-b border-white/[0.08] px-6">
+        <header className="flex h-16 items-center justify-between border-b border-zinc-100 px-6">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="size-4 text-zinc-400" strokeWidth={1.5} />
-            <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-200">
+            <ShoppingBag className="size-4 text-zinc-700" strokeWidth={1.8} />
+            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-zinc-900">
               Minha Seleção
             </span>
             <span className="text-[11px] font-light text-zinc-500">
@@ -64,7 +62,7 @@ export function QuoteDrawer() {
             type="button"
             onClick={closeCart}
             aria-label="Fechar sacola"
-            className="p-1.5 text-zinc-400 transition-colors hover:text-white"
+            className="p-1.5 text-zinc-500 transition-colors hover:text-black"
           >
             <X className="size-5" strokeWidth={1.5} />
           </button>
@@ -74,10 +72,10 @@ export function QuoteDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex size-14 items-center justify-center border border-white/10 bg-white/[0.02]">
-                <ShoppingBag className="size-6 text-zinc-600" strokeWidth={1.2} />
+              <div className="flex size-14 items-center justify-center border border-zinc-200 bg-zinc-50">
+                <ShoppingBag className="size-6 text-zinc-400" strokeWidth={1.2} />
               </div>
-              <h3 className="mt-5 text-sm font-normal tracking-wide text-zinc-300">
+              <h3 className="mt-5 text-sm font-medium tracking-wide text-zinc-900">
                 Sua sacola está vazia
               </h3>
               <p className="mt-2 max-w-xs text-xs font-light leading-relaxed text-zinc-500">
@@ -86,21 +84,21 @@ export function QuoteDrawer() {
               <button
                 type="button"
                 onClick={closeCart}
-                className="mt-6 inline-flex items-center gap-2 border-b border-white/40 pb-1 text-xs uppercase tracking-[0.2em] text-zinc-200 transition-colors hover:border-white hover:text-white"
+                className="mt-6 inline-flex items-center gap-2 border-b-2 border-black pb-0.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-900 transition-opacity hover:opacity-75"
               >
                 Explorar catálogo
                 <ArrowRight className="size-3.5" />
               </button>
             </div>
           ) : (
-            <ul className="divide-y divide-white/[0.06]">
+            <ul className="divide-y divide-zinc-100">
               {items.map((item) => {
                 const itemKey = `${item.product.id}-${item.size || "nosize"}`;
                 const itemImage = item.product.images[0];
                 return (
                   <li key={itemKey} className="flex gap-4 py-4">
                     {/* Miniatura 3:4 */}
-                    <div className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden bg-black border border-white/[0.06]">
+                    <div className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden bg-[#f4f4f6] border border-black/[0.04]">
                       {itemImage ? (
                         <img
                           src={itemImage}
@@ -108,7 +106,7 @@ export function QuoteDrawer() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-[9px] text-zinc-600">
+                        <div className="flex h-full w-full items-center justify-center text-[9px] text-zinc-400">
                           Sem foto
                         </div>
                       )}
@@ -118,48 +116,48 @@ export function QuoteDrawer() {
                     <div className="flex flex-1 flex-col justify-between min-w-0">
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-zinc-500 truncate">
+                          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-500 truncate">
                             {item.product.brand}
                           </p>
                           <button
                             type="button"
                             onClick={() => removeItem(item.product.id, item.size)}
                             aria-label={`Remover ${item.product.name}`}
-                            className="text-zinc-600 transition-colors hover:text-red-400"
+                            className="text-zinc-400 transition-colors hover:text-red-600"
                           >
                             <Trash2 className="size-3.5" strokeWidth={1.5} />
                           </button>
                         </div>
 
-                        <h4 className="mt-1 text-xs font-normal tracking-tight text-zinc-200 truncate">
+                        <h4 className="mt-1 text-xs font-medium tracking-tight text-zinc-900 truncate">
                           {item.product.name}
                         </h4>
 
                         {item.size ? (
-                          <p className="mt-1 text-[11px] font-light text-zinc-400">
-                            Tamanho: <span className="font-medium text-zinc-200">{item.size}</span>
+                          <p className="mt-1 text-[11px] font-light text-zinc-600">
+                            Tamanho: <span className="font-semibold text-zinc-900">{item.size}</span>
                           </p>
                         ) : null}
                       </div>
 
                       <div className="mt-3 flex items-center justify-between">
                         {/* Controles de Quantidade */}
-                        <div className="flex items-center border border-white/10 bg-white/[0.02]">
+                        <div className="flex items-center border border-zinc-200 bg-zinc-50">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.product.id, item.size, item.quantity - 1)}
-                            className="p-1.5 text-zinc-400 transition-colors hover:text-white"
+                            className="p-1.5 text-zinc-600 transition-colors hover:text-black"
                             aria-label="Diminuir quantidade"
                           >
                             <Minus className="size-3" strokeWidth={1.5} />
                           </button>
-                          <span className="w-6 text-center text-xs font-light text-zinc-200">
+                          <span className="w-6 text-center text-xs font-medium text-zinc-900">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.product.id, item.size, item.quantity + 1)}
-                            className="p-1.5 text-zinc-400 transition-colors hover:text-white"
+                            className="p-1.5 text-zinc-600 transition-colors hover:text-black"
                             aria-label="Aumentar quantidade"
                           >
                             <Plus className="size-3" strokeWidth={1.5} />
@@ -167,11 +165,11 @@ export function QuoteDrawer() {
                         </div>
 
                         {/* Preço */}
-                        <p className="text-xs font-light text-zinc-300">
+                        <p className="text-xs font-semibold text-zinc-950">
                           {item.product.price !== null ? (
                             formatPrice(item.product.price * item.quantity)
                           ) : (
-                            <span className="text-[10px] uppercase tracking-wider text-zinc-500">
+                            <span className="text-[10px] uppercase tracking-wider font-normal text-zinc-500">
                               Sob consulta
                             </span>
                           )}
@@ -187,11 +185,11 @@ export function QuoteDrawer() {
 
         {/* Rodapé / Ações */}
         {items.length > 0 && (
-          <footer className="border-t border-white/[0.08] bg-black/60 p-6 backdrop-blur-md">
+          <footer className="border-t border-zinc-100 bg-[#fbfbfb] p-6">
             <div className="space-y-1.5 pb-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-zinc-400">Estimativa do Pedido</span>
-                <span className="text-sm font-medium text-zinc-100">
+                <span className="text-zinc-600">Estimativa do Pedido</span>
+                <span className="text-sm font-semibold text-zinc-950">
                   {totalEstimatedPrice > 0 ? formatPrice(totalEstimatedPrice) : "Sob consulta"}
                 </span>
               </div>
@@ -211,9 +209,9 @@ export function QuoteDrawer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeCart}
-                className="flex h-12 w-full items-center justify-center gap-2 bg-zinc-100 text-black text-xs font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-90 active:scale-[0.99]"
+                className="flex h-12 w-full items-center justify-center gap-2 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90 active:scale-[0.99]"
               >
-                <MessageCircle className="size-4" strokeWidth={1.5} />
+                <MessageCircle className="size-4" strokeWidth={1.8} />
                 Pedir Cotação via WhatsApp
               </a>
 
@@ -221,14 +219,14 @@ export function QuoteDrawer() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="text-[10px] uppercase tracking-wider text-zinc-600 transition-colors hover:text-zinc-400"
+                  className="text-[10px] uppercase tracking-wider text-zinc-500 transition-colors hover:text-black"
                 >
                   Limpar seleção
                 </button>
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="text-[10px] uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-200"
+                  className="text-[10px] uppercase tracking-wider text-zinc-700 transition-colors hover:text-black"
                 >
                   Continuar navegando
                 </button>

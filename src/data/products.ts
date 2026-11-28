@@ -2633,12 +2633,36 @@ export const products: Product[] = [
   },
 ];
 
+/**
+ * Produtos cadastrados via Painel Admin (public/data/custom-products.json).
+ * No servidor são lidos via fs; no browser usa fetch síncrono como fallback.
+ * A lista é mesclada com o catálogo legado em `allProducts`.
+ */
+let _customProducts: Product[] = [];
+if (typeof window === "undefined") {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { readFileSync, existsSync } = require("fs");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { join } = require("path");
+    const p = join(process.cwd(), "public", "data", "custom-products.json");
+    if (existsSync(p)) {
+      _customProducts = JSON.parse(readFileSync(p, "utf-8")) as Product[];
+    }
+  } catch {
+    /* sem custom-products em ambiente de build ou sem fs */
+  }
+}
+
+/** Catálogo completo: legado + produtos do admin */
+export const allProducts: Product[] = [...products, ..._customProducts];
+
 export function getProductBySlug(slug: string) {
-  return products.find((p) => p.slug === slug);
+  return allProducts.find((p) => p.slug === slug);
 }
 
 /** Todo produto com foto real — base de qualquer grid/carrossel do catálogo. */
-export const visibleProducts = products.filter(hasValidImage);
+export const visibleProducts = allProducts.filter(hasValidImage);
 
 export function getFeaturedProducts() {
   return visibleProducts.filter((p) => p.featured);
@@ -2683,5 +2707,5 @@ export function getNewProducts(limit = 4) {
 }
 
 export function getBrands() {
-  return Array.from(new Set(products.map((p) => p.brand))).sort();
+  return Array.from(new Set(allProducts.map((p) => p.brand))).sort();
 }

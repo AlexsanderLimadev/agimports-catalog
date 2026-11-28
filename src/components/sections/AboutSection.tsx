@@ -3,19 +3,19 @@ import { ActionLink } from "@/components/ui/ActionLink";
 
 export function AboutSection() {
   return (
-    <section className="border-t border-white/[0.06] py-24 md:py-36">
-      <Container className="grid gap-12 md:grid-cols-2 md:gap-24">
-        <h2 className="text-editorial text-3xl text-zinc-100 sm:text-4xl">
-          Curadoria que faz a diferença.
+    <section className="border-t border-black/[0.06] bg-[#f8f8fa] py-20 md:py-32">
+      <Container className="grid gap-12 md:grid-cols-2 md:gap-24 items-center">
+        <h2 className="text-editorial text-3xl text-zinc-950 sm:text-4xl lg:text-5xl">
+          Curadoria que define um novo padrão.
         </h2>
-        <div>
-          <p className="text-[15px] font-light leading-relaxed text-zinc-400">
+        <div className="space-y-6">
+          <p className="text-[15px] font-light leading-relaxed text-zinc-600">
             A AG Imports seleciona produtos importados para quem valoriza procedência clara,
             qualidade e atendimento próximo. Cada peça é escolhida individualmente.
           </p>
-          <div className="mt-8">
+          <div>
             <ActionLink to="/sobre" variant="secondary">
-              Sobre a marca
+              Conhecer a história
             </ActionLink>
           </div>
         </div>

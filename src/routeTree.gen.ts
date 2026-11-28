@@ -16,7 +16,10 @@ import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cook
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
+import { Route as AdminProdutoIdRouteImport } from './routes/admin/produto.$id'
+import { Route as AdminProdutoNovoRouteImport } from './routes/admin/produto.novo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,9 +56,24 @@ const TermosDeUsoRoute = TermosDeUsoRouteImport.update({
   path: '/termos-de-uso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   id: '/produto/$slug',
   path: '/produto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminProdutoIdRoute = AdminProdutoIdRouteImport.update({
+  id: '/admin/produto/$id',
+  path: '/admin/produto/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminProdutoNovoRoute = AdminProdutoNovoRouteImport.update({
+  id: '/admin/produto/novo',
+  path: '/admin/produto/novo',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -68,6 +86,9 @@ export interface FileRoutesByFullPath {
   '/sobre': typeof SobreRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/produto/$id': typeof AdminProdutoIdRoute
+  '/admin/produto/novo': typeof AdminProdutoNovoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +99,9 @@ export interface FileRoutesByTo {
   '/sobre': typeof SobreRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/produto/$id': typeof AdminProdutoIdRoute
+  '/admin/produto/novo': typeof AdminProdutoNovoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +113,9 @@ export interface FileRoutesById {
   '/sobre': typeof SobreRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/produto/$id': typeof AdminProdutoIdRoute
+  '/admin/produto/novo': typeof AdminProdutoNovoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +128,9 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/termos-de-uso'
     | '/produto/$slug'
+    | '/admin/'
+    | '/admin/produto/$id'
+    | '/admin/produto/novo'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +141,9 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/termos-de-uso'
     | '/produto/$slug'
+    | '/admin'
+    | '/admin/produto/$id'
+    | '/admin/produto/novo'
   id:
     | '__root__'
     | '/'
@@ -121,6 +154,9 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/termos-de-uso'
     | '/produto/$slug'
+    | '/admin/'
+    | '/admin/produto/$id'
+    | '/admin/produto/novo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +168,9 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   TermosDeUsoRoute: typeof TermosDeUsoRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminProdutoIdRoute: typeof AdminProdutoIdRoute
+  AdminProdutoNovoRoute: typeof AdminProdutoNovoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -185,11 +224,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosDeUsoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produto/$slug': {
       id: '/produto/$slug'
       path: '/produto/$slug'
       fullPath: '/produto/$slug'
       preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/produto/$id': {
+      id: '/admin/produto/$id'
+      path: '/admin/produto/$id'
+      fullPath: '/admin/produto/$id'
+      preLoaderRoute: typeof AdminProdutoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/produto/novo': {
+      id: '/admin/produto/novo'
+      path: '/admin/produto/novo'
+      fullPath: '/admin/produto/novo'
+      preLoaderRoute: typeof AdminProdutoNovoRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -204,6 +264,9 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   TermosDeUsoRoute: TermosDeUsoRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminProdutoIdRoute: AdminProdutoIdRoute,
+  AdminProdutoNovoRoute: AdminProdutoNovoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

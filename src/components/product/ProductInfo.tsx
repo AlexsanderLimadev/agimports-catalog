@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { MessageCircle, ShoppingBag, Share2, Check } from "lucide-react";
+import { MessageCircle, ShoppingBag, Share2, Check, Heart } from "lucide-react";
 import { ProductDetails } from "./ProductDetails";
 import { formatPrice } from "@/lib/format";
 import { getProductWhatsAppUrl } from "@/lib/whatsapp";
 import { useQuoteCart } from "@/context/QuoteCartContext";
+import { useFavorites } from "@/context/FavoritesContext";
 import type { Product } from "@/data/products";
 
 export function ProductInfo({
@@ -14,6 +15,8 @@ export function ProductInfo({
   category?: string | undefined;
 }) {
   const { addItem } = useQuoteCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const fav = isFavorite(product.id);
   const [copied, setCopied] = useState(false);
 
   // Determina as opções de tamanho com base na categoria
@@ -68,17 +71,17 @@ export function ProductInfo({
     <div className="lg:sticky lg:top-24 lg:self-start space-y-8">
       {/* Marca e Nome */}
       <div>
-        <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500">
           {product.brand}
         </p>
-        <h1 className="mt-3 text-3xl font-light tracking-tight text-zinc-100 sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-light tracking-tight text-zinc-950 sm:text-4xl">
           {product.name}
         </h1>
 
         <div className="mt-4 flex items-baseline gap-4">
-          <p className="text-2xl font-light text-zinc-200">
+          <p className="text-2xl font-light text-zinc-950">
             {product.price === null ? (
-              <span className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+              <span className="text-xs uppercase tracking-[0.2em] font-medium text-zinc-500">
                 Preço sob consulta
               </span>
             ) : (
@@ -87,10 +90,10 @@ export function ProductInfo({
           </p>
 
           <span
-            className={`text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 border ${
+            className={`text-[9px] uppercase tracking-[0.2em] font-semibold px-2 py-0.5 border ${
               product.available
-                ? "border-emerald-500/20 text-emerald-400 bg-emerald-500/5"
-                : "border-zinc-800 text-zinc-500 bg-zinc-900"
+                ? "border-emerald-600/30 text-emerald-700 bg-emerald-50"
+                : "border-zinc-300 text-zinc-600 bg-zinc-100"
             }`}
           >
             {product.available ? "Disponível" : "Esgotado"}
@@ -100,7 +103,7 @@ export function ProductInfo({
 
       {/* Descrição */}
       {product.description ? (
-        <p className="max-w-prose text-sm font-light leading-relaxed text-zinc-400">
+        <p className="max-w-prose text-sm font-light leading-relaxed text-zinc-600">
           {product.description}
         </p>
       ) : null}
@@ -109,10 +112,10 @@ export function ProductInfo({
       {sizes.length > 0 && sizes[0] !== "Único" && (
         <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="uppercase tracking-[0.15em] text-zinc-400 text-[11px]">
+            <span className="uppercase tracking-[0.15em] font-medium text-zinc-500 text-[11px]">
               Selecione o Tamanho
             </span>
-            <span className="font-medium text-zinc-200">{selectedSize}</span>
+            <span className="font-semibold text-zinc-950">{selectedSize}</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -123,10 +126,10 @@ export function ProductInfo({
                   key={size}
                   type="button"
                   onClick={() => setSelectedSize(size)}
-                  className={`h-10 min-w-10 px-3.5 text-xs uppercase tracking-wider transition-all duration-200 ${
+                  className={`h-10 min-w-10 px-3.5 text-xs uppercase tracking-wider transition-all duration-200 font-medium ${
                     isSelected
-                      ? "bg-zinc-100 text-black font-medium"
-                      : "border border-white/10 bg-transparent text-zinc-400 hover:border-white/30 hover:text-white"
+                      ? "bg-zinc-950 text-white"
+                      : "border border-zinc-200 bg-white text-zinc-700 hover:border-black hover:text-black"
                   }`}
                 >
                   {size}
@@ -143,9 +146,9 @@ export function ProductInfo({
         <button
           type="button"
           onClick={() => addItem(product, selectedSize)}
-          className="flex h-12 w-full items-center justify-center gap-2.5 bg-zinc-100 text-black text-xs font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-90 active:scale-[0.99]"
+          className="flex h-12 w-full items-center justify-center gap-2.5 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90 active:scale-[0.99]"
         >
-          <ShoppingBag className="size-4" strokeWidth={1.5} />
+          <ShoppingBag className="size-4" strokeWidth={1.8} />
           Adicionar à Minha Seleção
         </button>
 
@@ -154,30 +157,48 @@ export function ProductInfo({
           href={getProductWhatsAppUrl(product, selectedSize)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 w-full items-center justify-center gap-2.5 border border-white/15 bg-transparent text-zinc-300 text-xs font-medium uppercase tracking-[0.18em] transition-all hover:border-white/40 hover:text-white"
+          className="flex h-12 w-full items-center justify-center gap-2.5 border border-zinc-900 bg-transparent text-zinc-950 text-xs font-semibold uppercase tracking-[0.18em] transition-all hover:bg-zinc-950 hover:text-white"
         >
-          <MessageCircle className="size-4" strokeWidth={1.5} />
+          <MessageCircle className="size-4" strokeWidth={1.8} />
           Consultar Esta Peça no WhatsApp
         </a>
 
-        {/* Botão 3: Compartilhar */}
-        <button
-          type="button"
-          onClick={handleShare}
-          className="flex h-10 w-full items-center justify-center gap-2 text-zinc-500 text-[11px] uppercase tracking-[0.18em] transition-colors hover:text-zinc-300"
-        >
-          {copied ? (
-            <>
-              <Check className="size-3.5 text-emerald-400" strokeWidth={1.5} />
-              <span className="text-emerald-400">Link copiado!</span>
-            </>
-          ) : (
-            <>
-              <Share2 className="size-3.5" strokeWidth={1.5} />
-              <span>Compartilhar esta peça</span>
-            </>
-          )}
-        </button>
+        {/* Ações Secundárias: Favoritar e Compartilhar */}
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => toggleFavorite(product)}
+            className={`flex h-10 w-full items-center justify-center gap-2 border text-[11px] font-semibold uppercase tracking-[0.15em] transition-all ${
+              fav
+                ? "border-zinc-900 bg-zinc-950 text-white"
+                : "border-zinc-200 bg-white text-zinc-700 hover:border-black hover:text-black"
+            }`}
+          >
+            <Heart
+              className={`size-3.5 transition-colors ${fav ? "fill-white text-white" : "text-zinc-600"}`}
+              strokeWidth={1.8}
+            />
+            <span>{fav ? "Favoritado" : "Favoritar"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleShare}
+            className="flex h-10 w-full items-center justify-center gap-2 border border-zinc-200 bg-white text-[11px] font-semibold uppercase tracking-[0.15em] text-zinc-700 transition-all hover:border-black hover:text-black"
+          >
+            {copied ? (
+              <>
+                <Check className="size-3.5 text-emerald-600" strokeWidth={1.8} />
+                <span className="text-emerald-700">Copiado!</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="size-3.5 text-zinc-600" strokeWidth={1.8} />
+                <span>Compartilhar</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Detalhes Técnicos */}

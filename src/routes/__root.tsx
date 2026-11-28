@@ -38,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -128,27 +128,40 @@ import { CookieBanner } from "@/components/layout/CookieBanner";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { QuoteDrawer } from "@/components/cart/QuoteDrawer";
+import { FavoritesProvider } from "@/context/FavoritesContext";
+import { FavoritesDrawer } from "@/components/favorites/FavoritesDrawer";
+
+import { useLocation } from "@tanstack/react-router";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <QuoteCartProvider>
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main className="flex-1">
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <FavoritesProvider>
+        <QuoteCartProvider>
+          {isAdmin ? (
             <Outlet />
-          </main>
-          <Footer />
-          <FloatingWhatsApp />
-          <FirstPurchaseDiscount />
-          <CookieBanner />
-          <GoogleAnalytics />
-          <QuoteDrawer />
-        </div>
-      </QuoteCartProvider>
+          ) : (
+            <div className="flex min-h-screen flex-col">
+              <Navbar />
+              <main className="flex-1">
+                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                <Outlet />
+              </main>
+              <Footer />
+              <FloatingWhatsApp />
+              <FirstPurchaseDiscount />
+              <CookieBanner />
+              <GoogleAnalytics />
+              <QuoteDrawer />
+              <FavoritesDrawer />
+            </div>
+          )}
+        </QuoteCartProvider>
+      </FavoritesProvider>
     </QueryClientProvider>
   );
 }

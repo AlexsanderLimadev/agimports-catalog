@@ -171,6 +171,27 @@ async function main() {
   console.log("\nConcluído. Rode `npm run build` para validar.");
 }
 
+function normalizeName(str) {
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+function getPoolForBrand(manifest, name) {
+  if (manifest[name] && manifest[name].length > 0) return manifest[name];
+  const targetNorm = normalizeName(name);
+  for (const [key, pool] of Object.entries(manifest)) {
+    if (pool.length > 0 && normalizeName(key) === targetNorm) {
+      return pool;
+    }
+  }
+  return [];
+}
+
 /**
  * Reescreve products.ts trocando o array `images` de cada produto por fotos
  * reais da marca correspondente, distribuídas em round-robin.
@@ -194,7 +215,7 @@ async function rewriteProducts(manifest) {
     if (!brandMatch) return block;
     const brand = brandMatch[1];
 
-    const pool = manifest[brand];
+    const pool = getPoolForBrand(manifest, brand);
     if (!pool || pool.length === 0) {
       skippedNoBrandImages.add(brand);
       return block;
@@ -236,7 +257,7 @@ async function rewriteCategories(manifest) {
     if (!nameMatch) return block;
     const name = nameMatch[1];
 
-    const pool = manifest[name];
+    const pool = getPoolForBrand(manifest, name);
     if (!pool || pool.length === 0) {
       skipped.add(name);
       return block;

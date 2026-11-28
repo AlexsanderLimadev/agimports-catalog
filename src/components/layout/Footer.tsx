@@ -6,17 +6,18 @@ import mark from "@/assets/ag-imports-mark.png";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border">
+    <footer className="border-t border-black/[0.08] bg-[#fbfbfb]">
       <Container className="grid gap-12 py-16 md:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <img src={mark} alt="" aria-hidden className="h-9 w-auto brightness-0 invert" />
-            <span className="text-editorial text-xl leading-none tracking-wide">{STORE_NAME}</span>
+        <div className="min-w-0 space-y-4">
+          <div className="flex items-center gap-3">
+            <img src={mark} alt="" aria-hidden className="h-8 w-auto" />
+            <span className="text-editorial text-2xl leading-none tracking-wide text-zinc-950 font-medium">
+              {STORE_NAME}
+            </span>
           </div>
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-            Produtos selecionados.
-            <br />
-            Experiências que vão além.
+          <p className="max-w-sm text-sm text-zinc-600 font-light leading-relaxed">
+            Curadoria especializada em streetwear e peças importadas raras.
+            Autenticidade garantida e atendimento privativo.
           </p>
         </div>
 
@@ -25,7 +26,7 @@ export function Footer() {
             <Link
               key={link.to}
               to={link.to}
-              className="label-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="text-xs uppercase tracking-[0.18em] font-medium text-zinc-600 transition-colors hover:text-black"
             >
               {link.label}
             </Link>
@@ -34,7 +35,7 @@ export function Footer() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="label-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-xs uppercase tracking-[0.18em] font-medium text-zinc-600 transition-colors hover:text-black"
           >
             Instagram
           </a>
@@ -42,7 +43,7 @@ export function Footer() {
             href={GENERAL_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="label-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-xs uppercase tracking-[0.18em] font-medium text-zinc-600 transition-colors hover:text-black"
           >
             WhatsApp
           </a>
@@ -60,13 +61,13 @@ export function Footer() {
       <Container className="flex flex-col-reverse justify-between gap-4 border-t border-border py-6 sm:flex-row sm:items-center">
         <p className="label-xs text-muted-foreground">© 2026 {STORE_NAME}</p>
         <div className="flex flex-wrap gap-4 sm:gap-6">
-          <Link to="/termos-de-uso" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+          <Link to="/termos-de-uso" className="text-xs text-zinc-500 transition-colors hover:text-black">
             Termos de Uso
           </Link>
-          <Link to="/politica-de-privacidade" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+          <Link to="/politica-de-privacidade" className="text-xs text-zinc-500 transition-colors hover:text-black">
             Privacidade
           </Link>
-          <Link to="/politica-de-cookies" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+          <Link to="/politica-de-cookies" className="text-xs text-zinc-500 transition-colors hover:text-black">
             Cookies
           </Link>
         </div>

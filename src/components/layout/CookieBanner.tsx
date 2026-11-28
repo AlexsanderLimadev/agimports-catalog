@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { COOKIE_CONSENT_STORAGE_KEY } from "@/lib/constants";
 
@@ -16,7 +16,7 @@ export function CookieBanner() {
   const handleConsent = (value: "accepted" | "rejected") => {
     window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, value);
     setShow(false);
-    
+
     // Se aceitar, dispara um evento para que o script do GA4 seja carregado imediatamente na mesma sessão
     if (value === "accepted") {
       window.dispatchEvent(new Event("cookie-consent-updated"));
@@ -26,26 +26,26 @@ export function CookieBanner() {
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 animate-in slide-in-from-bottom-5 duration-500 border-t border-border bg-background p-4 shadow-2xl sm:p-6">
+    <div className="fixed bottom-0 left-0 right-0 z-50 animate-in slide-in-from-bottom-5 duration-500 border-t border-black/[0.1] bg-white/95 backdrop-blur-md p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] sm:p-6">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
-        <div className="text-sm text-muted-foreground sm:max-w-2xl">
+        <div className="text-xs font-light leading-relaxed text-zinc-600 sm:max-w-2xl">
           Utilizamos cookies essenciais para o funcionamento do site e, com a sua permissão, cookies analíticos para melhorar sua experiência.
           Os cookies analíticos só são ativados se você clicar em "Aceitar Todos". Saiba mais na{" "}
           <Link to="/politica-de-privacidade" className="text-foreground underline underline-offset-2 hover:text-foreground/80">Política de Privacidade</Link> e{" "}
           <Link to="/politica-de-cookies" className="text-foreground underline underline-offset-2 hover:text-foreground/80">Política de Cookies</Link>.
         </div>
-        <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+        <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
           <button
             type="button"
             onClick={() => handleConsent("rejected")}
-            className="label-xs rounded-xl border border-border bg-background px-6 py-3 transition-colors hover:bg-surface-2"
+            className="border border-zinc-300 bg-white px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-700 transition-colors hover:border-black hover:text-black"
           >
             Recusar
           </button>
           <button
             type="button"
             onClick={() => handleConsent("accepted")}
-            className="label-xs rounded-xl bg-foreground px-6 py-3 text-background transition-opacity hover:opacity-90"
+            className="bg-zinc-950 px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90"
           >
             Aceitar Todos
           </button>

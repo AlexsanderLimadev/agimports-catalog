@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Container } from "@/components/ui/Container";
 import { STORE_NAME, COOKIE_CONSENT_STORAGE_KEY } from "@/lib/constants";
 import { useState, useEffect } from "react";
@@ -27,34 +27,55 @@ function PoliticaCookiesPage() {
 
   return (
     <Container className="py-16 md:py-24">
-      <header className="border-b border-border pb-8">
-        <p className="label-xs text-muted-foreground">Legal</p>
-        <h1 className="text-editorial mt-4 max-w-2xl text-4xl sm:text-5xl">Política de Cookies</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Última atualização: Setembro de 2026</p>
+      <header className="border-b border-black/[0.08] pb-8">
+        <p className="label-xs text-zinc-500 uppercase tracking-widest">Legal</p>
+        <h1 className="text-editorial mt-4 max-w-2xl text-4xl sm:text-5xl text-zinc-950 font-light">
+          Política de Cookies
+        </h1>
+        <p className="mt-4 text-xs font-mono uppercase tracking-wider text-zinc-500">
+          Última atualização: 2026
+        </p>
       </header>
 
-      <div className="prose prose-invert mt-12 max-w-3xl space-y-6 text-muted-foreground">
-        <p>Um cookie é um pequeno arquivo de texto salvo no seu computador ou dispositivo móvel ao visitar o nosso site.</p>
+      <div className="mt-12 max-w-3xl space-y-8 text-sm font-light leading-relaxed text-zinc-700">
+        <p>
+          Um cookie é um pequeno arquivo de texto salvo no seu computador ou dispositivo móvel ao visitar o nosso site.
+        </p>
 
-        <h2 className="text-lg text-foreground font-medium mt-10">Quais cookies utilizamos?</h2>
-        <p>A {STORE_NAME} utiliza dois tipos principais de cookies:</p>
-        <ul className="list-disc pl-5 space-y-2">
-          <li><strong>Cookies Essenciais:</strong> Necessários para que o site funcione corretamente. Eles salvam, por exemplo, o fato de você já ter visto o popup promocional ou se já respondeu ao nosso banner de cookies. Não podem ser desativados.</li>
-          <li><strong>Cookies de Análise (Google Analytics 4):</strong> Permitem coletar dados anônimos sobre como os visitantes utilizam nosso catálogo (quais marcas são mais acessadas, origem do tráfego). Esses cookies <strong>só são ativados</strong> com o seu consentimento explícito.</li>
-        </ul>
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold uppercase tracking-wider text-zinc-950">
+            Quais cookies utilizamos?
+          </h2>
+          <p>A {STORE_NAME} utiliza dois tipos principais de cookies:</p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong className="font-semibold text-zinc-900">Cookies Essenciais:</strong> Necessários para que o site funcione corretamente. Eles salvam, por exemplo, o fato de você já ter visto o popup promocional ou se já respondeu ao nosso banner de cookies. Não podem ser desativados.
+            </li>
+            <li>
+              <strong className="font-semibold text-zinc-900">Cookies de Análise (Google Analytics 4):</strong> Permitem coletar dados anônimos sobre como os visitantes utilizam nosso catálogo (quais marcas são mais acessadas, origem do tráfego). Esses cookies <strong>só são ativados</strong> com o seu consentimento explícito.
+            </li>
+          </ul>
+        </section>
 
-        <h2 className="text-lg text-foreground font-medium mt-10">Seu Consentimento Atual</h2>
-        <div className="rounded-xl border border-border bg-background-2 p-6 mt-4">
-          <p className="mb-4">
-            Status atual: <strong>{consentStatus === "accepted" ? "Aceitos" : consentStatus === "rejected" ? "Recusados" : "Não definido"}</strong>
-          </p>
-          <button 
-            onClick={clearConsent}
-            className="label-xs rounded-xl border border-border px-4 py-2 transition-colors hover:bg-surface-2"
-          >
-            Redefinir Preferências
-          </button>
-        </div>
+        <section className="space-y-4">
+          <h2 className="text-base font-semibold uppercase tracking-wider text-zinc-950">
+            Seu Consentimento Atual
+          </h2>
+          <div className="border border-black/[0.08] bg-zinc-50/70 p-6">
+            <p className="mb-4 text-xs text-zinc-600">
+              Status atual:{" "}
+              <strong className="font-bold text-zinc-950">
+                {consentStatus === "accepted" ? "Aceitos" : consentStatus === "rejected" ? "Recusados" : "Não definido"}
+              </strong>
+            </p>
+            <button
+              onClick={clearConsent}
+              className="border border-zinc-900 bg-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-950 transition-colors hover:bg-zinc-950 hover:text-white"
+            >
+              Redefinir Preferências
+            </button>
+          </div>
+        </section>
       </div>
     </Container>
   );
