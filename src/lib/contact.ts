@@ -4,11 +4,17 @@ import type { Product } from "@/data/products";
 /** Direct da loja no Instagram. O Instagram não aceita texto pré-preenchido na URL. */
 export const DIRECT_URL = INSTAGRAM_DM_URL;
 
+/** Endereço público da peça, no domínio em que o cliente está navegando. */
+export function getProductUrl(product: Pick<Product, "slug">) {
+  return `${window.location.origin}/produto/${product.slug}`;
+}
+
 export function getProductMessage(product: Product, size?: string) {
-  const sizeText = size ? ` (Tamanho: ${size})` : "";
-  return product.available
-    ? `Olá! Tenho interesse na peça ${product.name} [${product.brand}]${sizeText}. Gostaria de confirmar disponibilidade e envio.`
-    : `Olá! A peça ${product.name} [${product.brand}]${sizeText} consta como esgotada. Gostaria de saber sobre reposição.`;
+  const sizeText = size ? `, tamanho ${size}` : "";
+  const intro = product.available
+    ? "Olá! Gostei dessa peça, gostaria de mais informações."
+    : "Olá! Gostei dessa peça, mas ela consta como esgotada. Gostaria de saber sobre reposição.";
+  return `${intro}\n\n${product.name} (${product.brand}${sizeText})\n${getProductUrl(product)}`;
 }
 
 /**

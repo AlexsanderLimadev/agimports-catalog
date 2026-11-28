@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useMemo } from "react";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
+import { getProductUrl } from "@/lib/contact";
 
 export type CartItem = {
   product: Product;
@@ -124,7 +125,7 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
       return "Olá, AG Imports! Gostaria de tirar uma dúvida sobre o catálogo.";
     }
 
-    let text = "Olá, AG Imports! Montei minha seleção de peças no site e gostaria de confirmar disponibilidade e cotação:\n\n";
+    let text = "Olá, AG Imports! Gostei dessas peças no site e gostaria de confirmar disponibilidade e cotação:\n\n";
 
     items.forEach((item, index) => {
       const sizeStr = item.size ? ` (Tamanho: ${item.size})` : "";
@@ -134,7 +135,7 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
           ? formatPrice(item.product.price * item.quantity)
           : "Preço sob consulta";
 
-      text += `${index + 1}. ${item.product.name} [${item.product.brand}]${sizeStr}${qtyStr}: ${priceStr}\n`;
+      text += `${index + 1}. ${item.product.name} [${item.product.brand}]${sizeStr}${qtyStr}: ${priceStr}\n${getProductUrl(item.product)}\n\n`;
     });
 
     text += "\n";
