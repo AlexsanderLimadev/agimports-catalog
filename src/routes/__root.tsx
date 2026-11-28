@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { FirstPurchaseDiscount } from "@/components/marketing/FirstPurchaseDiscount";
 import { SITE_URL } from "@/lib/constants";
 
 function NotFoundComponent() {
@@ -153,7 +152,6 @@ function RootComponent() {
               </main>
               <Footer />
               <FloatingWhatsApp />
-              <FirstPurchaseDiscount />
               <CookieBanner />
               <GoogleAnalytics />
               <QuoteDrawer />

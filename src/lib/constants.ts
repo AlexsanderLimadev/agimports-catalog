@@ -24,12 +24,6 @@ export const NAV_LINKS = [
   { label: "Contato", to: "/contato" },
 ] as const;
 
-/** Popup de primeira compra — altere só aqui pra mudar o percentual/código. */
-export const FIRST_PURCHASE_DISCOUNT_PERCENT = 5;
-export const FIRST_PURCHASE_DISCOUNT_CODE = "AGIMPORTS5";
-/** Chave usada no localStorage do navegador pra não repetir o popup pra quem já viu. */
-export const FIRST_PURCHASE_DISCOUNT_STORAGE_KEY = "ag-imports:discount-popup-seen";
-
 /** Chave usada no localStorage para salvar o consentimento de cookies (LGPD). */
 export const COOKIE_CONSENT_STORAGE_KEY = "ag-imports:cookie-consent";
 

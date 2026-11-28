@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { Heart, Instagram, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { INSTAGRAM_URL, NAV_LINKS, STORE_NAME } from "@/lib/constants";
@@ -8,12 +9,13 @@ import { useFavorites } from "@/context/FavoritesContext";
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { totalItems, openCart } = useQuoteCart();
   const { favoritesCount, openFavorites } = useFavorites();
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  // Portal no body: o header tem backdrop-blur e prenderia o "fixed" na altura dele.
+  return createPortal(
     <div
       id="menu-mobile"
-      className="fixed inset-0 z-50 flex flex-col bg-white/98 backdrop-blur-xl animate-in fade-in duration-300 md:hidden"
+      className="fixed inset-0 z-[60] flex flex-col bg-white animate-in fade-in duration-300 md:hidden"
     >
       <div className="flex h-16 items-center justify-between px-6 border-b border-zinc-200">
         <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-zinc-900">
@@ -105,6 +107,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           </a>
         </div>
       </nav>
-    </div>
+    </div>,
+    document.body,
   );
 }
