@@ -25,7 +25,7 @@ export const Route = createFileRoute("/produto/$slug")({
     const { product } = loaderData;
     const description =
       product.description ??
-      `${product.name}, ${product.brand}. Fale com a AG Imports pelo WhatsApp.`;
+      `${product.name}, ${product.brand}. Fale com a AG Imports pelo Instagram.`;
     const productUrl = `${SITE_URL}/produto/${params.slug}`;
 
     const jsonLd = {

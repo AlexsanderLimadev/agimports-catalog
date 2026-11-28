@@ -12,7 +12,7 @@ const pillars = [
   },
   {
     title: "Atendimento privativo",
-    text: "Você fala diretamente com a loja pelo WhatsApp. Sem bots ou respostas automáticas.",
+    text: "Você fala diretamente com a loja pelo direct do Instagram. Sem bots ou respostas automáticas.",
   },
   {
     title: "Envio para todo o Brasil",

@@ -31,7 +31,7 @@ function PoliticaPrivacidadePage() {
             1. Coleta de Informações
           </h2>
           <p>
-            Como nosso modelo de operação atua com foco em atendimento personalizado direto no WhatsApp, coletamos apenas as informações estritamente necessárias para o seu atendimento, como seu número de telefone (quando você entra em contato), histórico de conversas para suporte e dados anônimos de navegação no site (Analytics).
+            Como nosso modelo de operação atua com foco em atendimento personalizado direto no direct do Instagram, coletamos apenas as informações estritamente necessárias para o seu atendimento, como seu nome de usuário e as mensagens que você nos envia (quando você entra em contato), histórico de conversas para suporte e dados anônimos de navegação no site (Analytics).
           </p>
         </section>
 

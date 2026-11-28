@@ -1,7 +1,7 @@
 /**
  * CATÁLOGO — AG IMPORTS
  * Gerado a partir das pastas do Drive da loja (marcas e acessórios).
- * `price: null` exibe "CONSULTE" e direciona ao WhatsApp.
+ * `price: null` exibe "CONSULTE" e direciona ao direct do Instagram.
  */
 
 export type Product = {

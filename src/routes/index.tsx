@@ -15,7 +15,7 @@ import { STORE_NAME } from "@/lib/constants";
 
 const title = STORE_NAME;
 const description =
-  "Catálogo premium da AG Imports: produtos importados selecionados. Fale direto com a loja pelo WhatsApp.";
+  "Catálogo premium da AG Imports: produtos importados selecionados. Fale direto com a loja pelo Instagram.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

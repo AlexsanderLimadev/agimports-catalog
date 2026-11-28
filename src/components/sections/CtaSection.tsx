@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { ActionAnchor } from "@/components/ui/ActionLink";
-import { GENERAL_WHATSAPP_URL } from "@/lib/whatsapp";
+import { DIRECT_URL } from "@/lib/contact";
 
 export function CtaSection() {
   return (
@@ -13,15 +13,15 @@ export function CtaSection() {
           Encontrou a peça perfeita para o seu estilo?
         </h2>
         <p className="mt-4 text-sm sm:text-base font-light text-zinc-400 max-w-lg mx-auto">
-          Consulte disponibilidade de tamanho, condições de pagamento e prazos de entrega diretamente no WhatsApp.
+          Consulte disponibilidade de tamanho, condições de pagamento e prazos de entrega direto no nosso Instagram.
         </p>
         <div className="mt-10 flex justify-center">
           <ActionAnchor
-            href={GENERAL_WHATSAPP_URL}
+            href={DIRECT_URL}
             variant="primary"
             className="bg-white text-zinc-950 hover:bg-zinc-200"
           >
-            Iniciar Cotação no WhatsApp
+            Iniciar Cotação no Instagram
           </ActionAnchor>
         </div>
       </Container>

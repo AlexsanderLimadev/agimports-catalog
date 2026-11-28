@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, Instagram, Menu, MessageCircle, ShoppingBag } from "lucide-react";
+import { Heart, Instagram, Menu, ShoppingBag } from "lucide-react";
 import { MobileMenu } from "./MobileMenu";
 import { Container } from "@/components/ui/Container";
 import { INSTAGRAM_URL, NAV_LINKS, STORE_NAME } from "@/lib/constants";
-import { GENERAL_WHATSAPP_URL } from "@/lib/whatsapp";
+import { DIRECT_URL } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { useFavorites } from "@/context/FavoritesContext";
@@ -34,7 +34,7 @@ export function Navbar() {
     <>
       {/* Top Banner de anúncio editorial (Estilo Farfetch/SSENSE) */}
       <div className="border-b border-black/[0.06] bg-[#09090b] text-[#f4f4f5] text-[10px] tracking-[0.22em] uppercase py-2 text-center font-medium">
-        <span>Curadoria Internacional • Importações Exclusivas • Atendimento via WhatsApp</span>
+        <span>Curadoria Internacional • Importações Exclusivas • Atendimento via Instagram</span>
       </div>
 
       <header
@@ -79,13 +79,13 @@ export function Navbar() {
             </a>
 
             <a
-              href={GENERAL_WHATSAPP_URL}
+              href={DIRECT_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="label-xs flex items-center gap-1.5 border-b border-zinc-300 pb-0.5 text-zinc-700 transition-colors duration-200 hover:border-black hover:text-black font-medium"
             >
-              <MessageCircle aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
-              WhatsApp
+              <Instagram aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+              Direct
             </a>
 
             {/* Botão de Favoritos no Desktop */}

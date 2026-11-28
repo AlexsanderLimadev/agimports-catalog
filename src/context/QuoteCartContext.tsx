@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useMemo } from "react";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
-import { WHATSAPP_NUMBER } from "@/lib/constants";
 
 export type CartItem = {
   product: Product;
@@ -22,7 +21,7 @@ interface QuoteCartContextType {
   totalItems: number;
   totalEstimatedPrice: number;
   hasConsultationItems: boolean;
-  getWhatsAppCheckoutUrl: () => string;
+  getQuoteMessage: () => string;
 }
 
 const STORAGE_KEY = "ag-imports:quote-cart";
@@ -120,11 +119,9 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
     return items.some((item) => item.product.price === null);
   }, [items]);
 
-  const getWhatsAppCheckoutUrl = () => {
+  const getQuoteMessage = () => {
     if (items.length === 0) {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        "Olá, AG Imports! Gostaria de tirar uma dúvida sobre o catálogo."
-      )}`;
+      return "Olá, AG Imports! Gostaria de tirar uma dúvida sobre o catálogo.";
     }
 
     let text = "Olá, AG Imports! Montei minha seleção de peças no site e gostaria de confirmar disponibilidade e cotação:\n\n";
@@ -137,23 +134,23 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
           ? formatPrice(item.product.price * item.quantity)
           : "Preço sob consulta";
 
-      text += `${index + 1}. *${item.product.name}* [${item.product.brand}]${sizeStr}${qtyStr} — ${priceStr}\n`;
+      text += `${index + 1}. ${item.product.name} [${item.product.brand}]${sizeStr}${qtyStr}: ${priceStr}\n`;
     });
 
     text += "\n";
     if (totalEstimatedPrice > 0) {
-      text += `💰 *Subtotal estimado:* ${formatPrice(totalEstimatedPrice)}`;
+      text += `Subtotal estimado: ${formatPrice(totalEstimatedPrice)}`;
       if (hasConsultationItems) {
         text += " (+ itens sob consulta)";
       }
       text += "\n";
     } else {
-      text += "💰 *Valor:* Sob consulta\n";
+      text += "Valor: Sob consulta\n";
     }
 
     text += "\nPoderia me informar as condições de envio e confirmação?";
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    return text;
   };
 
   return (
@@ -171,7 +168,7 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
         totalItems,
         totalEstimatedPrice,
         hasConsultationItems,
-        getWhatsAppCheckoutUrl,
+        getQuoteMessage,
       }}
     >
       {children}

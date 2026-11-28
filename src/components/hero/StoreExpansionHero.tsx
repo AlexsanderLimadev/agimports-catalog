@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, ShieldCheck, Truck, MessageCircle } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Truck, Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { STORE_NAME } from "@/lib/constants";
 import { visibleProducts } from "@/data/products";
 import { formatPrice } from "@/lib/format";
-import { GENERAL_WHATSAPP_URL } from "@/lib/whatsapp";
+import { DIRECT_URL } from "@/lib/contact";
 
 export function StoreExpansionHero() {
   const showcaseProducts = visibleProducts.slice(0, 2);
@@ -31,7 +31,7 @@ export function StoreExpansionHero() {
 
             <p className="max-w-xl text-base sm:text-lg font-light text-zinc-600 leading-relaxed">
               Streetwear exclusivo e peças de luxo internacionais selecionadas individualmente.
-              Sem intermediários, com atendimento privativo e cotação direta no WhatsApp.
+              Sem intermediários, com atendimento privativo e cotação direta no Instagram.
             </p>
 
             {/* Ações principais */}
@@ -45,13 +45,13 @@ export function StoreExpansionHero() {
               </Link>
 
               <a
-                href={GENERAL_WHATSAPP_URL}
+                href={DIRECT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2.5 border border-zinc-900 bg-white px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-950 transition-all duration-200 hover:bg-zinc-950 hover:text-white active:scale-[0.99]"
               >
-                <MessageCircle className="size-3.5" strokeWidth={1.8} />
-                <span>Falar no WhatsApp</span>
+                <Instagram className="size-3.5" strokeWidth={1.8} />
+                <span>Falar no Direct</span>
               </a>
             </div>
 
@@ -78,7 +78,7 @@ export function StoreExpansionHero() {
                   <Sparkles className="size-3.5 text-zinc-800" strokeWidth={1.8} />
                   Sob Medida
                 </p>
-                <p className="text-[11px] text-zinc-500 font-light">Cotação via WhatsApp</p>
+                <p className="text-[11px] text-zinc-500 font-light">Cotação via Instagram</p>
               </div>
             </div>
           </div>

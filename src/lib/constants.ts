@@ -7,12 +7,10 @@ export const STORE_NAME = "AG Imports";
 export const STORE_TAGLINE = "Importados selecionados para quem valoriza o extraordinário.";
 export const STORE_DESCRIPTION = "Explore a seleção de produtos importados da AG Imports.";
 
-/** Somente dígitos, com código do país. Ex.: 5511999999999
- *  TODO: substituir pelo número real antes de publicar o site. */
-export const WHATSAPP_NUMBER = "5500000000000";
-
 export const INSTAGRAM_HANDLE = "@agimports.co";
 export const INSTAGRAM_URL = "https://www.instagram.com/agimports.co/";
+/** Link público que abre o direct da loja (instagram.com/direct/t/... é a caixa de entrada do dono e não funciona para clientes). */
+export const INSTAGRAM_DM_URL = "https://ig.me/m/agimports.co";
 
 /** Domínio final do site (sem barra no final). Ex.: https://agimports.com.br
  *  Usado nas meta tags og:url, og:image, sitemap e JSON-LD. */

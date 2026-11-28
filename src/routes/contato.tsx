@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MessageCircle } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ActionAnchor } from "@/components/ui/ActionLink";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, STORE_NAME } from "@/lib/constants";
-import { GENERAL_WHATSAPP_URL } from "@/lib/whatsapp";
+import { DIRECT_URL } from "@/lib/contact";
 
-const description = "Fale com a AG Imports pelo WhatsApp ou pelo Instagram oficial.";
+const description = "Fale com a AG Imports pelo direct do Instagram oficial.";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
@@ -31,33 +31,21 @@ function ContactPage() {
         <p className="mt-4 max-w-md text-[13px] font-light text-muted-foreground">{description}</p>
       </header>
 
-      <div className="grid gap-12 sm:grid-cols-2 md:gap-16">
-        <div className="border-t border-border pt-6 space-y-4">
-          <div className="flex items-center gap-2">
-            <MessageCircle aria-hidden="true" className="size-4 text-muted-foreground" strokeWidth={1.5} />
-            <h2 className="label-xs text-foreground/90">WhatsApp</h2>
-          </div>
-          <p className="text-[13px] font-light text-muted-foreground leading-relaxed">
-            Atendimento imediato, consulta de disponibilidade, envio de fotos reais e pedidos.
-          </p>
-          <div className="pt-4">
-            <ActionAnchor href={GENERAL_WHATSAPP_URL} variant="primary">
-              Iniciar conversa
-            </ActionAnchor>
-          </div>
-        </div>
-
+      <div className="max-w-xl">
         <div className="border-t border-border pt-6 space-y-4">
           <div className="flex items-center gap-2">
             <Instagram aria-hidden="true" className="size-4 text-muted-foreground" strokeWidth={1.5} />
             <h2 className="label-xs text-foreground/90">Instagram</h2>
           </div>
           <p className="text-[13px] font-light text-muted-foreground leading-relaxed">
-            {INSTAGRAM_HANDLE}: bastidores, lançamentos e inspirações em primeira mão.
+            Consulta de disponibilidade, envio de fotos reais e pedidos pelo direct de {INSTAGRAM_HANDLE}. Lá também ficam os lançamentos e bastidores.
           </p>
-          <div className="pt-4">
+          <div className="flex flex-wrap gap-3 pt-4">
+            <ActionAnchor href={DIRECT_URL} variant="primary">
+              Enviar mensagem no direct
+            </ActionAnchor>
             <ActionAnchor href={INSTAGRAM_URL}>
-              Acessar perfil
+              Ver perfil
             </ActionAnchor>
           </div>
         </div>

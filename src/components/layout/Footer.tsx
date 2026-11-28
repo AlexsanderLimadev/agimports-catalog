@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Container } from "@/components/ui/Container";
 import { CNPJ, EMAIL_CONTATO, ENDERECO, INSTAGRAM_URL, NAV_LINKS, RAZAO_SOCIAL, STORE_NAME } from "@/lib/constants";
-import { GENERAL_WHATSAPP_URL } from "@/lib/whatsapp";
+import { DIRECT_URL } from "@/lib/contact";
 import mark from "@/assets/ag-imports-mark.png";
 
 export function Footer() {
@@ -40,12 +40,12 @@ export function Footer() {
             Instagram
           </a>
           <a
-            href={GENERAL_WHATSAPP_URL}
+            href={DIRECT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs uppercase tracking-[0.18em] font-medium text-zinc-600 transition-colors hover:text-black"
           >
-            WhatsApp
+            Direct
           </a>
         </nav>
       </Container>

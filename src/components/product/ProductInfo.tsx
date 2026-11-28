@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { MessageCircle, ShoppingBag, Share2, Check, Heart } from "lucide-react";
+import { Instagram, ShoppingBag, Share2, Check, Heart } from "lucide-react";
 import { ProductDetails } from "./ProductDetails";
 import { formatPrice } from "@/lib/format";
-import { getProductWhatsAppUrl } from "@/lib/whatsapp";
+import { getProductMessage, openDirect } from "@/lib/contact";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { useFavorites } from "@/context/FavoritesContext";
 import type { Product } from "@/data/products";
@@ -152,16 +152,18 @@ export function ProductInfo({
           Adicionar à Minha Seleção
         </button>
 
-        {/* Botão 2: Consultar esta peça diretamente no WhatsApp */}
-        <a
-          href={getProductWhatsAppUrl(product, selectedSize)}
-          target="_blank"
-          rel="noopener noreferrer"
+        {/* Botão 2: Consultar esta peça no direct do Instagram (a mensagem é copiada) */}
+        <button
+          type="button"
+          onClick={() => openDirect(getProductMessage(product, selectedSize))}
           className="flex h-12 w-full items-center justify-center gap-2.5 border border-zinc-900 bg-transparent text-zinc-950 text-xs font-semibold uppercase tracking-[0.18em] transition-all hover:bg-zinc-950 hover:text-white"
         >
-          <MessageCircle className="size-4" strokeWidth={1.8} />
-          Consultar Esta Peça no WhatsApp
-        </a>
+          <Instagram className="size-4" strokeWidth={1.8} />
+          Consultar Esta Peça no Instagram
+        </button>
+        <p className="text-center text-[10px] font-light text-zinc-500">
+          A mensagem com a peça é copiada: é só colar no direct.
+        </p>
 
         {/* Ações Secundárias: Favoritar e Compartilhar */}
         <div className="grid grid-cols-2 gap-2 pt-1">

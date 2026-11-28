@@ -44,7 +44,7 @@ function AboutPage() {
           </p>
           <p className="text-[15px] font-light leading-relaxed text-muted-foreground">
             O atendimento é sempre direto: você fala com quem escolheu o produto, recebe fotos
-            reais, tira dúvidas e fecha com total transparência pelo WhatsApp.
+            reais, tira dúvidas e fecha com total transparência pelo direct do Instagram.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ function AboutPage() {
             },
             {
               title: "Atendimento humano",
-              text: "Você fala diretamente com a loja pelo WhatsApp. Nenhum bot, nenhum formulário. Respostas rápidas e atenção personalizada.",
+              text: "Você fala diretamente com a loja pelo direct do Instagram. Nenhum bot, nenhum formulário. Respostas rápidas e atenção personalizada.",
             },
             {
               title: "Envio para todo o Brasil",

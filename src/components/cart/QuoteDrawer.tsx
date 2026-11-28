@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { X, Minus, Plus, Trash2, ShoppingBag, MessageCircle, ArrowRight } from "lucide-react";
+import { X, Minus, Plus, Trash2, ShoppingBag, Instagram, ArrowRight } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { formatPrice } from "@/lib/format";
+import { openDirect } from "@/lib/contact";
 
 export function QuoteDrawer() {
   const {
@@ -14,7 +15,7 @@ export function QuoteDrawer() {
     totalItems,
     totalEstimatedPrice,
     hasConsultationItems,
-    getWhatsAppCheckoutUrl,
+    getQuoteMessage,
   } = useQuoteCart();
 
   useEffect(() => {
@@ -199,21 +200,22 @@ export function QuoteDrawer() {
                 </p>
               ) : null}
               <p className="text-[11px] font-light text-zinc-500 leading-tight">
-                Disponibilidade e frete confirmados diretamente no WhatsApp.
+                Disponibilidade e frete confirmados direto no nosso Instagram. A lista da sua seleção é copiada: é só colar na conversa.
               </p>
             </div>
 
             <div className="space-y-2.5">
-              <a
-                href={getWhatsAppCheckoutUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeCart}
+              <button
+                type="button"
+                onClick={() => {
+                  openDirect(getQuoteMessage());
+                  closeCart();
+                }}
                 className="flex h-12 w-full items-center justify-center gap-2 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90 active:scale-[0.99]"
               >
-                <MessageCircle className="size-4" strokeWidth={1.8} />
-                Pedir Cotação via WhatsApp
-              </a>
+                <Instagram className="size-4" strokeWidth={1.8} />
+                Pedir Cotação no Instagram
+              </button>
 
               <div className="flex items-center justify-between pt-1">
                 <button

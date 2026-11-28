@@ -1,8 +1,8 @@
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { Heart, Instagram, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { Heart, Instagram, ShoppingBag, X } from "lucide-react";
 import { INSTAGRAM_URL, NAV_LINKS, STORE_NAME } from "@/lib/constants";
-import { GENERAL_WHATSAPP_URL } from "@/lib/whatsapp";
+import { DIRECT_URL } from "@/lib/contact";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { useFavorites } from "@/context/FavoritesContext";
 
@@ -96,14 +96,14 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           </button>
 
           <a
-            href={GENERAL_WHATSAPP_URL}
+            href={DIRECT_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
             className="mt-6 flex h-12 items-center justify-center gap-2 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-[0.2em] transition-opacity hover:opacity-90"
           >
-            <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />
-            Atendimento no WhatsApp
+            <Instagram aria-hidden="true" className="size-4" strokeWidth={1.5} />
+            Atendimento no Direct
           </a>
         </div>
       </nav>

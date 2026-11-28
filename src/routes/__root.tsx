@@ -12,7 +12,7 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { FloatingDirect } from "@/components/layout/FloatingDirect";
 import { SITE_URL } from "@/lib/constants";
 
 function NotFoundComponent() {
@@ -151,7 +151,7 @@ function RootComponent() {
                 <Outlet />
               </main>
               <Footer />
-              <FloatingWhatsApp />
+              <FloatingDirect />
               <CookieBanner />
               <GoogleAnalytics />
               <QuoteDrawer />
