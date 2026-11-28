@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingDirect } from "@/components/layout/FloatingDirect";
+import { DirectMessageModal } from "@/components/layout/DirectMessageModal";
 import { SITE_URL } from "@/lib/constants";
 
 function NotFoundComponent() {
@@ -152,6 +153,7 @@ function RootComponent() {
               </main>
               <Footer />
               <FloatingDirect />
+              <DirectMessageModal />
               <CookieBanner />
               <GoogleAnalytics />
               <QuoteDrawer />

@@ -162,7 +162,7 @@ export function ProductInfo({
           Consultar Esta Peça no Instagram
         </button>
         <p className="text-center text-[10px] font-light text-zinc-500">
-          A mensagem com a peça é copiada: é só colar no direct.
+          Você recebe a mensagem pronta com o link da peça, é só colar no direct.
         </p>
 
         {/* Ações Secundárias: Favoritar e Compartilhar */}

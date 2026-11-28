@@ -200,7 +200,7 @@ export function QuoteDrawer() {
                 </p>
               ) : null}
               <p className="text-[11px] font-light text-zinc-500 leading-tight">
-                Disponibilidade e frete confirmados direto no nosso Instagram. A lista da sua seleção é copiada: é só colar na conversa.
+                Disponibilidade e frete confirmados direto no nosso Instagram. Você recebe a lista pronta para colar na conversa.
               </p>
             </div>
 
