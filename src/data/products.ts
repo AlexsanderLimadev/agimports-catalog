@@ -2661,8 +2661,21 @@ export function getProductBySlug(slug: string) {
   return allProducts.find((p) => p.slug === slug);
 }
 
-/** Todo produto com foto real — base de qualquer grid/carrossel do catálogo. */
-export const visibleProducts = allProducts.filter(hasValidImage);
+/**
+ * Todo produto com foto real — base de qualquer grid/carrossel do catálogo.
+ * Se várias peças dividem a mesma foto (o sync distribui as fotos de cada marca
+ * entre os produtos), só a primeira aparece: nunca mostramos a mesma imagem duas vezes.
+ */
+export const visibleProducts = (() => {
+  const seen = new Set<string>();
+  return allProducts.filter((p) => {
+    if (!hasValidImage(p)) return false;
+    const key = p.images[0] ?? "";
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+})();
 
 export function getFeaturedProducts() {
   return visibleProducts.filter((p) => p.featured);
