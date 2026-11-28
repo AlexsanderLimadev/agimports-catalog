@@ -3,11 +3,10 @@ import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { Search, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { ChipRow } from "@/components/products/ProductFilters";
 import { ProductGrid } from "@/components/products/ProductGrid";
-import { visibleProducts as allProducts, getBrands } from "@/data/products";
-import { categories } from "@/data/categories";
+import { visibleProducts as allProducts } from "@/data/products";
 import { STORE_NAME } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 const searchSchema = z.object({
   categoria: fallback(z.string(), "todos").default("todos"),
@@ -56,16 +55,49 @@ function CatalogPage() {
 
   const query = search.busca.trim().toLowerCase();
 
+  // "categoria" vem de links antigos (cards da home): hoje categoria e marca são a mesma coisa.
+  const activeBrand =
+    search.marca !== "todas"
+      ? search.marca
+      : search.categoria !== "todos"
+        ? search.categoria
+        : "todas";
+
+  const matchesQuery = (product: (typeof allProducts)[number]) =>
+    !query ||
+    [product.name, product.brand, product.category].join(" ").toLowerCase().includes(query);
+
+  // Marcas com produto visível (respeitando a busca), da que tem mais peças para a que tem menos.
+  const brandCounts = new Map<string, { label: string; count: number }>();
+  for (const product of allProducts) {
+    if (!matchesQuery(product)) continue;
+    const key = slugify(product.brand);
+    const entry = brandCounts.get(key) ?? { label: product.brand, count: 0 };
+    entry.count += 1;
+    brandCounts.set(key, entry);
+  }
+  const brandChips = [
+    {
+      value: "todas",
+      label: "Todas",
+      count: [...brandCounts.values()].reduce((n, b) => n + b.count, 0),
+    },
+    ...[...brandCounts.entries()]
+      .map(([value, b]) => ({ value, label: b.label, count: b.count }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
+  ];
+
   let list = allProducts.filter((product) => {
-    if (search.categoria !== "todos" && product.category !== search.categoria) return false;
-    if (search.marca !== "todas" && slugify(product.brand) !== search.marca) return false;
+    if (
+      activeBrand !== "todas" &&
+      slugify(product.brand) !== activeBrand &&
+      product.category !== activeBrand
+    )
+      return false;
     if (search.filtro === "disponiveis" && !product.available) return false;
     if (search.filtro === "novidades" && !product.isNew) return false;
     if (search.filtro === "destaques" && !product.featured) return false;
-    if (query) {
-      const haystack = [product.name, product.brand, product.category].join(" ").toLowerCase();
-      if (!haystack.includes(query)) return false;
-    }
+    if (!matchesQuery(product)) return false;
     return true;
   });
 
@@ -76,11 +108,7 @@ function CatalogPage() {
     return Number(b.featured) - Number(a.featured);
   });
 
-  const hasFilters =
-    search.categoria !== "todos" ||
-    search.marca !== "todas" ||
-    search.filtro !== "todos" ||
-    query.length > 0;
+  const hasFilters = activeBrand !== "todas" || search.filtro !== "todos" || query.length > 0;
 
   const clear = () =>
     navigate({
@@ -107,82 +135,99 @@ function CatalogPage() {
         </div>
       </header>
 
-      <div className="space-y-8 bg-zinc-50/50 p-6 border border-black/[0.05]">
-        <div className="relative max-w-md">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400"
-          />
-          <input
-            type="search"
-            value={search.busca}
-            onChange={(event) => set({ busca: event.target.value })}
-            placeholder="Buscar por peça, marca ou estilo..."
-            aria-label="Buscar produto"
-            className="w-full border border-black/[0.1] bg-white py-2.5 pl-9 pr-9 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition-colors"
-          />
-          {search.busca ? (
+      <div className="space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1 sm:max-w-md">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400"
+            />
+            <input
+              type="search"
+              value={search.busca}
+              onChange={(event) => set({ busca: event.target.value })}
+              placeholder="Buscar marca ou peça..."
+              aria-label="Buscar produto"
+              className="h-11 w-full appearance-none border border-black/[0.12] bg-white pl-9 pr-9 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition-colors"
+            />
+            {search.busca ? (
+              <button
+                type="button"
+                onClick={() => set({ busca: "" })}
+                aria-label="Limpar busca"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
+              >
+                <X className="size-3.5" />
+              </button>
+            ) : null}
+          </div>
+
+          <div className="flex items-center gap-3 sm:ml-auto">
             <button
               type="button"
-              onClick={() => set({ busca: "" })}
-              aria-label="Limpar busca"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
+              aria-pressed={search.filtro === "novidades"}
+              onClick={() => set({ filtro: search.filtro === "novidades" ? "todos" : "novidades" })}
+              className={cn(
+                "h-11 border px-4 text-[11px] font-medium uppercase tracking-wider transition-colors",
+                search.filtro === "novidades"
+                  ? "border-zinc-950 bg-zinc-950 text-white"
+                  : "border-black/[0.12] bg-white text-zinc-700 hover:border-zinc-900",
+              )}
             >
-              <X className="size-3.5" />
+              Novidades
             </button>
-          ) : null}
+            <select
+              value={search.ordem}
+              onChange={(event) => set({ ordem: event.target.value })}
+              aria-label="Ordenar"
+              className="h-11 border border-black/[0.12] bg-white px-3 text-[11px] uppercase tracking-wider text-zinc-700 focus:border-zinc-900 focus:outline-none"
+            >
+              <option value="destaques">Destaques</option>
+              <option value="recentes">Mais recentes</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+            </select>
+          </div>
         </div>
 
-        <ChipRow
-          label="Categorias"
-          value={search.categoria}
-          onChange={(categoria) => set({ categoria })}
-          chips={[
-            { value: "todos", label: "Todas" },
-            ...categories.map((c) => ({ value: c.slug, label: c.name })),
-          ]}
-        />
-
-        <ChipRow
-          label="Marca"
-          value={search.marca}
-          onChange={(marca) => set({ marca })}
-          chips={[
-            { value: "todas", label: "Todas" },
-            ...getBrands().map((brand) => ({ value: slugify(brand), label: brand })),
-          ]}
-        />
-
-        <div className="grid gap-8 md:grid-cols-2 pt-2 border-t border-black/[0.05]">
-          <ChipRow
-            label="Filtros"
-            value={search.filtro}
-            onChange={(filtro) => set({ filtro })}
-            chips={[
-              { value: "todos", label: "Todos" },
-              { value: "disponiveis", label: "Disponíveis" },
-              { value: "novidades", label: "Novidades" },
-              { value: "destaques", label: "Destaques" },
-            ]}
-          />
-          <ChipRow
-            label="Ordenar"
-            value={search.ordem}
-            onChange={(ordem) => set({ ordem })}
-            chips={[
-              { value: "destaques", label: "Destaques" },
-              { value: "recentes", label: "Mais recentes" },
-              { value: "menor-preco", label: "Menor preço" },
-              { value: "maior-preco", label: "Maior preço" },
-            ]}
-          />
+        <div
+          role="group"
+          aria-label="Filtrar por marca"
+          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+        >
+          {brandChips.map((chip) => {
+            const active = chip.value === activeBrand;
+            return (
+              <button
+                key={chip.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => set({ marca: chip.value, categoria: "todos" })}
+                className={cn(
+                  "shrink-0 border px-4 py-2.5 text-[11px] font-medium uppercase tracking-wider transition-colors",
+                  active
+                    ? "border-zinc-950 bg-zinc-950 text-white"
+                    : "border-black/[0.12] bg-white text-zinc-700 hover:border-zinc-900",
+                )}
+              >
+                {chip.label}
+                <span
+                  className={cn("ml-2 text-[10px]", active ? "text-white/60" : "text-zinc-400")}
+                >
+                  {chip.count}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       <div className="mt-12">
         {list.length === 0 ? (
           <div className="flex flex-col items-center justify-center border border-black/[0.08] bg-zinc-50/50 py-24 text-center">
-            <h2 className="label-xs text-zinc-500 uppercase tracking-widest">Nenhum produto encontrado</h2>
+            <h2 className="label-xs text-zinc-500 uppercase tracking-widest">
+              Nenhum produto encontrado
+            </h2>
             <p className="mt-3 text-sm font-light text-zinc-600">
               Tente alterar os filtros ou o termo pesquisado.
             </p>
