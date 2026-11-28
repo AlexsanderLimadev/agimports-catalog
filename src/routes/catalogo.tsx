@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ChipRow } from "@/components/products/ProductFilters";
 import { ProductGrid } from "@/components/products/ProductGrid";
@@ -24,12 +24,12 @@ export const Route = createFileRoute("/catalogo")({
       { title: `Catálogo | ${STORE_NAME}` },
       {
         name: "description",
-        content: "Explore a seleção de produtos importados da AG Imports.",
+        content: "Explore a seleção de produtos importados exclusivos da AG Imports.",
       },
       { property: "og:title", content: `Catálogo | ${STORE_NAME}` },
       {
         property: "og:description",
-        content: "Explore a seleção de produtos importados da AG Imports.",
+        content: "Explore a seleção de produtos importados exclusivos da AG Imports.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/catalogo" },
@@ -94,26 +94,43 @@ function CatalogPage() {
     });
 
   return (
-    <Container className="py-16 md:py-24">
-      <header className="mb-12 border-b border-border pb-10">
-        <p className="label-xs text-muted-foreground/50">Coleção</p>
-        <h1 className="text-editorial mt-5 text-[clamp(2.5rem,6vw,4rem)] text-foreground">Catálogo</h1>
+    <Container className="py-12 sm:py-20">
+      <header className="mb-12 border-b border-black/[0.08] pb-10">
+        <p className="label-xs text-zinc-500 uppercase tracking-[0.25em]">Coleção</p>
+        <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h1 className="text-editorial text-4xl sm:text-5xl md:text-6xl text-zinc-950 font-light">
+            Catálogo
+          </h1>
+          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+            {list.length} {list.length === 1 ? "peça disponível" : "peças disponíveis"}
+          </p>
+        </div>
       </header>
 
-      <div className="space-y-8">
-        <div className="relative max-w-xs">
+      <div className="space-y-8 bg-zinc-50/50 p-6 border border-black/[0.05]">
+        <div className="relative max-w-md">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/40"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400"
           />
           <input
             type="search"
             value={search.busca}
             onChange={(event) => set({ busca: event.target.value })}
-            placeholder="Buscar produto..."
+            placeholder="Buscar por peça, marca ou estilo..."
             aria-label="Buscar produto"
-            className="w-full border-b border-border bg-transparent py-2 pl-6 pr-3 text-[12px] text-foreground placeholder:text-muted-foreground/40 focus:border-foreground/30 focus:outline-none transition-colors duration-300"
+            className="w-full border border-black/[0.1] bg-white py-2.5 pl-9 pr-9 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition-colors"
           />
+          {search.busca ? (
+            <button
+              type="button"
+              onClick={() => set({ busca: "" })}
+              aria-label="Limpar busca"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null}
         </div>
 
         <ChipRow
@@ -121,7 +138,7 @@ function CatalogPage() {
           value={search.categoria}
           onChange={(categoria) => set({ categoria })}
           chips={[
-            { value: "todos", label: "Todos" },
+            { value: "todos", label: "Todas" },
             ...categories.map((c) => ({ value: c.slug, label: c.name })),
           ]}
         />
@@ -136,7 +153,7 @@ function CatalogPage() {
           ]}
         />
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 pt-2 border-t border-black/[0.05]">
           <ChipRow
             label="Filtros"
             value={search.filtro}
@@ -162,30 +179,25 @@ function CatalogPage() {
         </div>
       </div>
 
-      <div className="mt-16">
+      <div className="mt-12">
         {list.length === 0 ? (
-          <div className="flex flex-col items-center justify-center border-t border-border py-28 text-center">
-            <h2 className="label-xs text-muted-foreground/60">Nenhum produto encontrado</h2>
-            <p className="mt-4 text-[12px] font-light text-muted-foreground/40">
-              Tente alterar sua busca ou categoria.
+          <div className="flex flex-col items-center justify-center border border-black/[0.08] bg-zinc-50/50 py-24 text-center">
+            <h2 className="label-xs text-zinc-500 uppercase tracking-widest">Nenhum produto encontrado</h2>
+            <p className="mt-3 text-sm font-light text-zinc-600">
+              Tente alterar os filtros ou o termo pesquisado.
             </p>
             {hasFilters ? (
               <button
                 type="button"
                 onClick={clear}
-                className="label-xs mt-10 border-b border-border pb-px text-muted-foreground/60 transition-colors hover:border-foreground/30 hover:text-muted-foreground"
+                className="mt-6 border-b border-black pb-0.5 text-xs font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-70"
               >
-                Limpar filtros
+                Limpar todos os filtros
               </button>
             ) : null}
           </div>
         ) : (
-          <>
-            <p className="label-xs mb-10 text-muted-foreground/40">
-              {list.length} {list.length === 1 ? "peça" : "peças"}
-            </p>
-            <ProductGrid products={list} priorityCount={4} />
-          </>
+          <ProductGrid products={list} priorityCount={4} />
         )}
       </div>
     </Container>

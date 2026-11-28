@@ -9,12 +9,12 @@ export function ProductGallery({ product }: { product: Product }) {
 
   return (
     <div className="space-y-4">
-      <div className="group overflow-hidden bg-surface">
+      <div className="group overflow-hidden bg-[#f4f4f6] border border-black/[0.04]">
         <ProductImage
           product={product}
           src={product.images[active]}
           priority
-          className="aspect-[3/4] w-full object-cover p-6 transition-transform duration-500 group-hover:scale-[1.03] md:p-10"
+          className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
 
@@ -28,11 +28,11 @@ export function ProductGallery({ product }: { product: Product }) {
               aria-label={`Ver imagem ${i + 1} de ${product.name}`}
               aria-current={i === active}
               className={cn(
-                "w-16 shrink-0 snap-start overflow-hidden border bg-surface transition-colors",
-                i === active ? "border-foreground" : "border-border hover:border-foreground/40",
+                "w-16 shrink-0 snap-start overflow-hidden border bg-[#f4f4f6] transition-colors",
+                i === active ? "border-zinc-950" : "border-zinc-200 hover:border-zinc-400",
               )}
             >
-              <ProductImage product={product} src={image} className="aspect-square object-cover p-1.5" />
+              <ProductImage product={product} src={image} className="aspect-square object-cover" />
             </button>
           ))}
         </div>

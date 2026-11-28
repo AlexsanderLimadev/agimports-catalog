@@ -3,9 +3,9 @@
 @import "tw-animate-css";
 
 /*
- * AG IMPORTS — design system
- * Black premium. Inter for UI, Cormorant Garamond for editorial titles.
- * Padrão: Farfetch / Saint Laurent / Jacquemus
+ * AG IMPORTS — Design System
+ * Estilo: Farfetch / SSENSE (Minimalista Claro / Editorial de Luxo)
+ * Fundo claro com contraste tipográfico preto, elegante e espaçoso.
  */
 
 @theme inline {
@@ -13,7 +13,7 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
 
   --radius-sm: 2px;
-  --radius-md: 3px;
+  --radius-md: 4px;
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 2px);
   --radius-2xl: calc(var(--radius) + 4px);
@@ -42,38 +42,26 @@
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--ring);
-  --color-sidebar: var(--surface);
-  --color-sidebar-foreground: var(--foreground);
-  --color-sidebar-border: var(--border);
-  --color-sidebar-accent: var(--surface-2);
-  --color-sidebar-accent-foreground: var(--foreground);
-  --color-sidebar-primary: var(--primary);
-  --color-sidebar-primary-foreground: var(--primary-foreground);
-  --color-sidebar-ring: var(--ring);
 
-  --tracking-editorial: 0.10em;
+  --tracking-editorial: 0.12em;
 }
 
 :root {
   --radius: 0px;
-  --background: #000000;             /* Preto absoluto */
-  --background-2: #050505;           /* Preto secundário sutil */
-  --surface: #0a0a0c;                /* Superfície ultra neutra */
-  --surface-2: #121214;              /* Superfície secundária */
-  --foreground: #f4f4f5;             /* Branco refinado (zinc-100) */
-  --muted-foreground: #71717a;       /* Cinza neutro elegante (zinc-500) */
-  --border: rgba(39, 39, 42, 0.4);   /* Divisor ultra-discreto (border-zinc-800/40) */
-  --primary: #f4f4f5;
-  --primary-foreground: #000000;
-  --accent: #121214;
-  --accent-foreground: #f4f4f5;
-  --champagne: #e4d5b7;
-  --destructive: #7f1d1d;
-  --ring: rgba(244, 244, 245, 0.2);
-}
-
-.dark {
-  color-scheme: dark;
+  --background: #ffffff;             /* Fundo branco puro Farfetch */
+  --background-2: #f9f9fb;           /* Off-white ultra suave para contraste */
+  --surface: #f4f4f6;                /* Superfície clean para cards de imagem */
+  --surface-2: #eeeeee;              /* Superfície secundária */
+  --foreground: #09090b;             /* Preto profundo para leitura nítida */
+  --muted-foreground: #64748b;       /* Cinza neutro elegante */
+  --border: rgba(0, 0, 0, 0.08);     /* Linhas divisórias ultrafinas */
+  --primary: #09090b;                /* Preto primário */
+  --primary-foreground: #ffffff;     /* Branco para botões primários */
+  --accent: #f4f4f5;
+  --accent-foreground: #09090b;
+  --champagne: #c5a880;
+  --destructive: #b91c1c;
+  --ring: rgba(0, 0, 0, 0.2);
 }
 
 @layer base {
@@ -82,7 +70,7 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -95,8 +83,8 @@
   }
 
   ::selection {
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+    background-color: #09090b;
+    color: #ffffff;
   }
 
   :focus-visible {
@@ -109,15 +97,15 @@
   font-family: var(--font-serif);
   font-weight: 300;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 @utility label-xs {
-  font-size: 0.60rem;
+  font-size: 0.625rem;
   line-height: 1;
   letter-spacing: var(--tracking-editorial);
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 @utility link-underline {

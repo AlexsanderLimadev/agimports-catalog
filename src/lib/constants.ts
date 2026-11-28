@@ -15,8 +15,8 @@ export const INSTAGRAM_HANDLE = "@agimports.co";
 export const INSTAGRAM_URL = "https://www.instagram.com/agimports.co/";
 
 /** Domínio final do site (sem barra no final). Ex.: https://agimports.com.br
- *  TODO: preencher antes de publicar — usado nas meta tags og:url, og:image, sitemap e JSON-LD. */
-export const SITE_URL = "";
+ *  Usado nas meta tags og:url, og:image, sitemap e JSON-LD. */
+export const SITE_URL = "https://agimports.com.br";
 
 export const NAV_LINKS = [
   { label: "Catálogo", to: "/catalogo" },
@@ -33,6 +33,5 @@ export const FIRST_PURCHASE_DISCOUNT_STORAGE_KEY = "ag-imports:discount-popup-se
 /** Chave usada no localStorage para salvar o consentimento de cookies (LGPD). */
 export const COOKIE_CONSENT_STORAGE_KEY = "ag-imports:cookie-consent";
 
-/** ID de Mensuração do Google Analytics 4 (GA4). Ex: G-XXXXXXXXXX
- *  TODO: preencher com seu ID real para ativar o rastreamento. */
-export const GA_MEASUREMENT_ID = "406672596";
+/** ID de Mensuração do Google Analytics 4 (GA4). Ex: G-XXXXXXXXXX */
+export const GA_MEASUREMENT_ID = "G-406672596";
