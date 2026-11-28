@@ -60,9 +60,9 @@ export function StoreExpansionHero() {
               <div className="space-y-1">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-900 flex items-center gap-1.5">
                   <ShieldCheck className="size-3.5 text-zinc-800" strokeWidth={1.8} />
-                  100% Original
+                  Procedência informada
                 </p>
-                <p className="text-[11px] text-zinc-500 font-light">Procedência comprovada</p>
+                <p className="text-[11px] text-zinc-500 font-light">Informada antes da compra</p>
               </div>
 
               <div className="space-y-1">

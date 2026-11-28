@@ -17,7 +17,7 @@ export function Footer() {
           </div>
           <p className="max-w-sm text-sm text-zinc-600 font-light leading-relaxed">
             Curadoria especializada em streetwear e peças importadas raras.
-            Autenticidade garantida e atendimento privativo.
+            Procedência informada e atendimento privativo.
           </p>
         </div>
 

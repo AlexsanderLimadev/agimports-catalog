@@ -50,7 +50,7 @@ export const categories: Category[] = [
     id: "06",
     slug: "birkenstocks",
     name: "Birkenstocks",
-    description: "Birkenstock originais.",
+    description: "Birkenstock selecionados.",
     image: "/produtos/birkenstocks/1.webp",
   },
   {

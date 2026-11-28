@@ -40,7 +40,7 @@ function TermosDeUsoPage() {
           </p>
         </section>
 
-        <h2 className="text-lg text-foreground font-medium mt-10">3. Produtos Importados e Autenticidade</h2>
+        <h2 className="text-lg text-foreground font-medium mt-10">3. Produtos Importados e Procedência</h2>
         <p>A {STORE_NAME} informa a procedência de cada peça no atendimento, antes da compra, e fornece o comprovante fiscal da venda. Se você tiver dúvida sobre a origem de um item, pergunte antes de comprar. Garantia legal, trocas e devoluções seguem o Código de Defesa do Consumidor (Lei 8.078/1990).</p>
         <h2 className="text-lg text-foreground font-medium mt-10">3.1 Direito de arrependimento</h2>
         <p>Como a compra é feita à distância (WhatsApp), você pode desistir em até 7 dias corridos a contar do recebimento do produto, sem precisar justificar, conforme o art. 49 do Código de Defesa do Consumidor. Os valores pagos são devolvidos de imediato e atualizados. Para exercer o direito, fale conosco pelos canais de atendimento.</p>
