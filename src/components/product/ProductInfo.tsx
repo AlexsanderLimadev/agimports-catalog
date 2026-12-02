@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Instagram, ShoppingBag, Share2, Check, Heart } from "lucide-react";
+import { Instagram, ShoppingBag, Share2, Check, Heart, Search, Banknote } from "lucide-react";
 import { ProductDetails } from "./ProductDetails";
 import { formatPrice } from "@/lib/format";
 import { getProductMessage, openDirect } from "@/lib/contact";
@@ -43,7 +43,18 @@ export function ProductInfo({
     return ["Único"];
   })();
 
-  const [selectedSize, setSelectedSize] = useState<string>(sizes[0] || "Único");
+  // Tamanho fixo (peça com tamanho único ou já definido) vem marcado; roupas e calçados exigem escolha.
+  const needsChoice = sizes.length > 1;
+  const [selectedSize, setSelectedSize] = useState<string>(needsChoice ? "" : (sizes[0] ?? "Único"));
+  const [sizeError, setSizeError] = useState(false);
+
+  const requireSize = () => {
+    if (needsChoice && !selectedSize) {
+      setSizeError(true);
+      return false;
+    }
+    return true;
+  };
 
   const handleShare = async () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
@@ -61,9 +72,13 @@ export function ProductInfo({
     }
 
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+      } catch {
+        // Sem permissão para copiar: o link continua na barra de endereço
+      }
     }
   };
 
@@ -109,24 +124,30 @@ export function ProductInfo({
       ) : null}
 
       {/* Seletor de Tamanho */}
-      {sizes.length > 0 && sizes[0] !== "Único" && (
-        <div className="space-y-3 pt-2">
+      {needsChoice ? (
+        <div className="space-y-3 pt-2" role="group" aria-label="Tamanho">
           <div className="flex items-center justify-between text-xs">
             <span className="uppercase tracking-[0.15em] font-medium text-zinc-500 text-[11px]">
-              Selecione o Tamanho
+              Tamanho
             </span>
-            <span className="font-semibold text-zinc-950">{selectedSize}</span>
+            {selectedSize ? <span className="font-semibold text-zinc-950">{selectedSize}</span> : null}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div
+            className={`flex flex-wrap gap-2 p-1 -m-1 transition-colors ${sizeError ? "ring-1 ring-zinc-950" : ""}`}
+          >
             {sizes.map((size) => {
               const isSelected = selectedSize === size;
               return (
                 <button
                   key={size}
                   type="button"
-                  onClick={() => setSelectedSize(size)}
-                  className={`h-10 min-w-10 px-3.5 text-xs uppercase tracking-wider transition-all duration-200 font-medium ${
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setSelectedSize(size);
+                    setSizeError(false);
+                  }}
+                  className={`h-11 min-w-11 px-3.5 text-xs uppercase tracking-wider transition-all duration-200 font-medium ${
                     isSelected
                       ? "bg-zinc-950 text-white"
                       : "border border-zinc-200 bg-white text-zinc-700 hover:border-black hover:text-black"
@@ -137,7 +158,17 @@ export function ProductInfo({
               );
             })}
           </div>
+
+          {sizeError ? (
+            <p role="alert" className="mt-3 text-[11px] font-medium text-zinc-950">
+              Selecione um tamanho para continuar.
+            </p>
+          ) : null}
         </div>
+      ) : (
+        <p className="pt-2 text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-500">
+          {selectedSize === "Único" ? "Tamanho único" : `Tamanho ${selectedSize}`}
+        </p>
       )}
 
       {/* Ações de Compra & Cotação */}
@@ -145,7 +176,7 @@ export function ProductInfo({
         {/* Botão 1: Adicionar à Sacola de Cotação */}
         <button
           type="button"
-          onClick={() => addItem(product, selectedSize)}
+          onClick={() => requireSize() && addItem(product, selectedSize)}
           className="flex h-12 w-full items-center justify-center gap-2.5 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90 active:scale-[0.99]"
         >
           <ShoppingBag className="size-4" strokeWidth={1.8} />
@@ -155,7 +186,7 @@ export function ProductInfo({
         {/* Botão 2: Consultar esta peça no direct do Instagram (a mensagem é copiada) */}
         <button
           type="button"
-          onClick={() => openDirect(getProductMessage(product, selectedSize))}
+          onClick={() => requireSize() && openDirect(getProductMessage(product, selectedSize))}
           className="flex h-12 w-full items-center justify-center gap-2.5 border border-zinc-900 bg-transparent text-zinc-950 text-xs font-semibold uppercase tracking-[0.18em] transition-all hover:bg-zinc-950 hover:text-white"
         >
           <Instagram className="size-4" strokeWidth={1.8} />
@@ -202,6 +233,23 @@ export function ProductInfo({
           </button>
         </div>
       </div>
+
+      {/* Como funciona o atendimento sob encomenda */}
+      <ol className="divide-y divide-zinc-200 border-y border-zinc-200">
+        {[
+          { icon: Search, text: "Escolha suas peças e tamanhos no catálogo" },
+          { icon: Instagram, text: "Confirme disponibilidade e prazo direto no Instagram" },
+          { icon: Banknote, text: "Pagamento via Pix, com envio rastreado para todo o Brasil" },
+        ].map((step, index) => (
+          <li key={step.text} className="flex items-center gap-4 py-3.5">
+            <span className="w-6 text-[11px] font-medium tracking-[0.15em] text-zinc-400">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <step.icon aria-hidden="true" className="size-4 shrink-0 text-zinc-500" strokeWidth={1.5} />
+            <span className="text-[12px] font-light leading-snug text-zinc-700">{step.text}</span>
+          </li>
+        ))}
+      </ol>
 
       {/* Detalhes Técnicos */}
       <div className="pt-4">
