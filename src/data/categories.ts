@@ -1,3 +1,4 @@
+import { versionedAsset } from "@/lib/constants";
 /**
  * CATEGORIAS — AG IMPORTS (geradas a partir do Drive da loja)
  */
@@ -10,7 +11,7 @@ export type Category = {
   image: string | null;
 };
 
-export const categories: Category[] = [
+const rawCategories: Category[] = [
   {
     id: "01",
     slug: "amiri",
@@ -112,3 +113,8 @@ export function getCategoryBySlug(slug: string) {
 export function hasValidCategoryImage(category: Pick<Category, "image">) {
   return Boolean(category.image) && !category.image!.startsWith("/__l5e/");
 }
+
+export const categories: Category[] = rawCategories.map((c) => ({
+  ...c,
+  image: c.image ? versionedAsset(c.image) : c.image,
+}));

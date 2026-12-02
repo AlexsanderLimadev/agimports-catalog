@@ -41,3 +41,15 @@ export const ENDERECO = "";
 export const EMAIL_CONTATO = "";
 /** Mesmo e-mail ou outro, usado como canal do titular de dados (LGPD). */
 export const EMAIL_PRIVACIDADE = "";
+
+/**
+ * Versão das fotos em /produtos. O sync do Drive reaproveita os mesmos nomes (1.webp, 2.webp...),
+ * então o navegador podia mostrar a foto antiga em cache. Aumente este valor se trocar fotos
+ * mantendo o nome do arquivo e o cliente continuar vendo a imagem velha.
+ */
+export const ASSETS_VERSION = "20261202";
+
+/** Acrescenta a versão às fotos locais para o navegador buscar a imagem nova. */
+export function versionedAsset(path: string) {
+  return path.startsWith("/produtos/") ? `${path}?v=${ASSETS_VERSION}` : path;
+}

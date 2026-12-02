@@ -1,3 +1,4 @@
+import { versionedAsset } from "@/lib/constants";
 /**
  * CATÁLOGO — AG IMPORTS
  * Gerado a partir das pastas do Drive da loja (marcas e acessórios).
@@ -2655,7 +2656,10 @@ if (typeof window === "undefined") {
 }
 
 /** Catálogo completo: legado + produtos do admin */
-export const allProducts: Product[] = [...products, ..._customProducts];
+export const allProducts: Product[] = [...products, ..._customProducts].map((p) => ({
+  ...p,
+  images: p.images.map(versionedAsset),
+}));
 
 export function getProductBySlug(slug: string) {
   return allProducts.find((p) => p.slug === slug);
