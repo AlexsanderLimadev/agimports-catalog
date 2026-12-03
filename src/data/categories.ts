@@ -103,6 +103,20 @@ const rawCategories: Category[] = [
     description: "Acessórios diversos.",
     image: "/produtos/acessorios/1.webp",
   },
+  {
+    id: "14",
+    slug: "comme-des-garcons-play",
+    name: "Comme des Garçons Play",
+    description: "Camisetas Comme des Garçons Play.",
+    image: "/produtos/comme-des-garcons-play/1.webp",
+  },
+  {
+    id: "15",
+    slug: "loewe",
+    name: "LOEWE",
+    description: "Camisetas LOEWE.",
+    image: "/produtos/loewe/1.webp",
+  },
 ];
 
 export function getCategoryBySlug(slug: string) {

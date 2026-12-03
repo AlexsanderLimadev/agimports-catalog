@@ -1056,21 +1056,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://agimports.com.br/produto/oculos-blue-blocker-02</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://agimports.com.br/produto/oculos-blue-blocker-03</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://agimports.com.br/produto/oculos-blue-blocker-04</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://agimports.com.br/produto/acessorios-01</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1092,6 +1077,36 @@
   </url>
   <url>
     <loc>https://agimports.com.br/produto/acessorios-05</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://agimports.com.br/produto/comme-des-garcons-play-01</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://agimports.com.br/produto/comme-des-garcons-play-02</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://agimports.com.br/produto/comme-des-garcons-play-03</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://agimports.com.br/produto/comme-des-garcons-play-04</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://agimports.com.br/produto/loewe-01</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://agimports.com.br/produto/loewe-02</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

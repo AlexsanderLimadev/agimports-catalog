@@ -224,6 +224,12 @@ async function rewriteProducts(manifest) {
     const imagesRegex = /images\s*:\s*\[[^\]]*\]/;
     if (!imagesRegex.test(block)) return block;
 
+    // Produto com galeria: recebe todas as fotos da marca, fora do round-robin.
+    if (/gallery\s*:\s*true/.test(block)) {
+      rewritten++;
+      return block.replace(imagesRegex, `images: [${pool.map((f) => `"${f}"`).join(", ")}]`);
+    }
+
     const idx = (brandCounters[brand] ?? 0) % pool.length;
     brandCounters[brand] = idx + 1;
     rewritten++;
