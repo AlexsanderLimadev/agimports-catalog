@@ -32,7 +32,7 @@ export function ProductGallery({ product }: { product: Product }) {
                 i === active ? "border-zinc-950" : "border-zinc-200 hover:border-zinc-400",
               )}
             >
-              <ProductImage product={product} src={image} className="aspect-square object-cover" />
+              <img src={image} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
             </button>
           ))}
         </div>
