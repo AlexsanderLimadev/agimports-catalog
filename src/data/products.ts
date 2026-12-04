@@ -2330,11 +2330,11 @@ export const products: Product[] = [
     category: "oculos-blue-blocker",
     price: null,
     images: [
-      "/produtos/oculos-blue-blocker/1.webp",
       "/produtos/oculos-blue-blocker/2.webp",
+      "/produtos/oculos-blue-blocker/1.webp",
       "/produtos/oculos-blue-blocker/3.webp",
     ],
-    gallery: true,
+    photos: [2, 1, 3],
     available: true,
     featured: false,
     isNew: false,
