@@ -125,6 +125,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { ChristmasPopup } from "@/components/layout/ChristmasPopup";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { QuoteDrawer } from "@/components/cart/QuoteDrawer";
@@ -155,6 +156,7 @@ function RootComponent() {
               <FloatingDirect />
               <DirectMessageModal />
               <CookieBanner />
+              <ChristmasPopup />
               <GoogleAnalytics />
               <QuoteDrawer />
               <FavoritesDrawer />
