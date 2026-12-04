@@ -224,6 +224,19 @@ async function rewriteProducts(manifest) {
     const imagesRegex = /images\s*:\s*\[[^\]]*\]/;
     if (!imagesRegex.test(block)) return block;
 
+    // Produto com fotos escolhidas (mesma peça em vários ângulos): `photos: [2, 3]`.
+    const photosMatch = block.match(/photos\s*:\s*\[([\d,\s]+)\]/);
+    if (photosMatch) {
+      const picked = photosMatch[1]
+        .split(",")
+        .map((n) => pool[Number(n.trim()) - 1])
+        .filter(Boolean);
+      if (picked.length > 0) {
+        rewritten++;
+        return block.replace(imagesRegex, `images: [${picked.map((f) => `"${f}"`).join(", ")}]`);
+      }
+    }
+
     // Produto com galeria: recebe todas as fotos da marca, fora do round-robin.
     if (/gallery\s*:\s*true/.test(block)) {
       rewritten++;
