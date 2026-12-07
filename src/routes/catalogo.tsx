@@ -1,12 +1,137 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
+import { useId } from "react";
 import { Search, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { visibleProducts as allProducts } from "@/data/products";
 import { STORE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+
+// From Uiverse.io by Admin12121 - https://uiverse.io/Admin12121/cold-bobcat-20
+// MIT License, Copyright (c) Admin12121 (Admin12121)
+const FILTER_TABS = [
+  { value: "todos",     label: "Todas"     },
+  { value: "novidades", label: "Novidades" },
+  { value: "destaques", label: "Destaques" },
+] as const;
+
+function FilterTabs({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const name = useId(); // scoped — won't collide with other radio groups
+  const activeIndex = FILTER_TABS.findIndex((t) => t.value === value);
+  const idx = activeIndex === -1 ? 0 : activeIndex;
+
+  return (
+    <div
+      className="catalog-filter-tabs"
+      // CSS custom properties drive the sliding indicator
+      style={
+        {
+          "--catalog-active": idx,
+          "--catalog-count": FILTER_TABS.length,
+        } as React.CSSProperties
+      }
+    >
+      {FILTER_TABS.map((tab, i) => (
+        <label
+          key={tab.value}
+          className={cn("catalog-filter-tab-label", idx === i && "catalog-filter-tab-label--active")}
+        >
+          <input
+            type="radio"
+            name={name}
+            value={tab.value}
+            checked={idx === i}
+            onChange={() => onChange(tab.value)}
+            className="sr-only"
+          />
+          {tab.label}
+        </label>
+      ))}
+
+      <style>{`
+        .catalog-filter-tabs {
+          --cft-radius: 6px;
+          --cft-border: 3px;
+          --cft-height: 40px;
+          --cft-speed: 0.25s;
+          --cft-ease: linear(
+            0,
+            0.1641 3.52%, 0.311 7.18%, 0.4413 10.99%,
+            0.5553 14.96%, 0.6539 19.12%, 0.738 23.5%,
+            0.8086 28.15%, 0.8662 33.12%, 0.9078 37.92%,
+            0.9405 43.12%, 0.965 48.84%, 0.9821 55.28%,
+            0.992 61.97%, 0.9976 70.09%, 1
+          );
+
+          height: var(--cft-height);
+          display: grid;
+          grid-auto-flow: column;
+          grid-auto-columns: 1fr;
+          background: hsl(0 0% 0%);
+          border-radius: var(--cft-radius);
+          border: var(--cft-border) solid hsl(0 0% 0%);
+          position: relative;
+          flex-shrink: 0;
+        }
+
+        /* sliding white indicator — mix-blend-mode:difference inverts the label text */
+        .catalog-filter-tabs::after {
+          pointer-events: none;
+          content: "";
+          width: calc(100% / var(--catalog-count));
+          height: 100%;
+          background: hsl(0 0% 100%);
+          position: absolute;
+          border-radius: calc(var(--cft-radius) - var(--cft-border));
+          mix-blend-mode: difference;
+          translate: calc(var(--catalog-active, 0) * 100%) 0;
+          transition: translate var(--cft-speed) var(--cft-ease);
+        }
+
+        .catalog-filter-tab-label {
+          padding: 0 clamp(10px, 10px + 6px, 20px);
+          cursor: pointer;
+          text-align: center;
+          height: 100%;
+          display: grid;
+          place-items: center;
+          border-radius: calc(var(--cft-radius) - var(--cft-border));
+          color: hsl(0 0% 100% / 0.5);
+          font-size: 11px;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          white-space: nowrap;
+          transition: color var(--cft-speed) ease, background var(--cft-speed) ease;
+          user-select: none;
+        }
+
+        .catalog-filter-tab-label--active {
+          color: hsl(0 0% 100%);
+        }
+
+        .catalog-filter-tab-label:not(.catalog-filter-tab-label--active):hover {
+          background: hsl(0 0% 20%);
+          color: hsl(0 0% 100% / 0.85);
+        }
+
+        /* focus-visible ring on the hidden input bubbles up via :has */
+        .catalog-filter-tabs:has(:focus-visible)::after {
+          outline: 2px solid #18181b;
+          outline-offset: 2px;
+        }
+      `}</style>
+    </div>
+  );
+}
 
 const searchSchema = z.object({
   categoria: fallback(z.string(), "todos").default("todos"),
@@ -162,32 +287,12 @@ function CatalogPage() {
             ) : null}
           </div>
 
-          <div className="flex items-center gap-3 sm:ml-auto">
-            <button
-              type="button"
-              aria-pressed={search.filtro === "novidades"}
-              onClick={() => set({ filtro: search.filtro === "novidades" ? "todos" : "novidades" })}
-              className={cn(
-                "h-11 border px-4 text-[11px] font-medium uppercase tracking-wider transition-colors",
-                search.filtro === "novidades"
-                  ? "border-zinc-950 bg-zinc-950 text-white"
-                  : "border-black/[0.12] bg-white text-zinc-700 hover:border-zinc-900",
-              )}
-            >
-              Novidades
-            </button>
-            <select
-              value={search.ordem}
-              onChange={(event) => set({ ordem: event.target.value })}
-              aria-label="Ordenar"
-              className="h-11 border border-black/[0.12] bg-white px-3 text-[11px] uppercase tracking-wider text-zinc-700 focus:border-zinc-900 focus:outline-none"
-            >
-              <option value="destaques">Destaques</option>
-              <option value="recentes">Mais recentes</option>
-              <option value="menor-preco">Menor preço</option>
-              <option value="maior-preco">Maior preço</option>
-            </select>
-          </div>
+          {/* From Uiverse.io by Admin12121 - https://uiverse.io/Admin12121/cold-bobcat-20
+              MIT License, Copyright (c) Admin12121 (Admin12121) */}
+          <FilterTabs
+            value={search.filtro}
+            onChange={(v) => set({ filtro: v })}
+          />
         </div>
 
         <div
