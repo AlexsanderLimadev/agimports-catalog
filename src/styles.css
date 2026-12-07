@@ -2,6 +2,9 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* Tailwind v4: class-based dark mode via html.dark */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * AG IMPORTS — Design System
  * Estilo: Farfetch / SSENSE (Minimalista Claro / Editorial de Luxo)
@@ -64,6 +67,23 @@
   --ring: rgba(0, 0, 0, 0.2);
 }
 
+/* Dark mode — class applied to <html> by ThemeContext */
+html.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --background-2: #111113;
+  --surface: #1a1a1c;
+  --surface-2: #242426;
+  --foreground: #fafafa;
+  --muted-foreground: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --accent: #1f1f21;
+  --accent-foreground: #fafafa;
+  --ring: rgba(255, 255, 255, 0.2);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -73,6 +93,10 @@
     color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {

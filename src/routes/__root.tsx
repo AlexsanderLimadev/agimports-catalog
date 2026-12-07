@@ -126,6 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { ChristmasPopup } from "@/components/layout/ChristmasPopup";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { QuoteDrawer } from "@/components/cart/QuoteDrawer";
@@ -141,6 +142,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
       <FavoritesProvider>
         <QuoteCartProvider>
           {isAdmin ? (
@@ -164,6 +166,7 @@ function RootComponent() {
           )}
         </QuoteCartProvider>
       </FavoritesProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
