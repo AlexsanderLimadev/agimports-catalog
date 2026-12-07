@@ -58,8 +58,7 @@ function FilterTabs({
 
       <style>{`
         .catalog-filter-tabs {
-          --cft-radius: 6px;
-          --cft-border: 3px;
+          --cft-radius: 8px;
           --cft-height: 40px;
           --cft-speed: 0.25s;
           --cft-ease: linear(
@@ -71,28 +70,40 @@ function FilterTabs({
             0.992 61.97%, 0.9976 70.09%, 1
           );
 
+          /* light mode */
+          --cft-bg: hsl(0 0% 93%);
+          --cft-border-color: hsl(0 0% 85%);
+          --cft-indicator: hsl(0 0% 100%);
+          --cft-indicator-shadow: 0 1px 4px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06);
+          --cft-text-inactive: hsl(0 0% 42%);
+          --cft-text-active: hsl(0 0% 10%);
+
           height: var(--cft-height);
           display: grid;
           grid-auto-flow: column;
           grid-auto-columns: 1fr;
-          background: hsl(0 0% 100%);
+          background: var(--cft-bg);
           border-radius: var(--cft-radius);
-          border: var(--cft-border) solid hsl(0 0% 10%);
+          border: 1px solid var(--cft-border-color);
           position: relative;
           flex-shrink: 0;
+          padding: 3px;
+          gap: 2px;
         }
 
-        /* sliding black indicator — mix-blend-mode:difference inverts the label text to white */
+        /* sliding white pill */
         .catalog-filter-tabs::after {
           pointer-events: none;
           content: "";
-          width: calc(100% / var(--catalog-count));
-          height: 100%;
-          background: hsl(0 0% 0%);
+          width: calc((100% - 8px) / var(--catalog-count));
+          height: calc(100% - 6px);
+          background: var(--cft-indicator);
+          box-shadow: var(--cft-indicator-shadow);
           position: absolute;
-          border-radius: calc(var(--cft-radius) - var(--cft-border));
-          mix-blend-mode: difference;
-          translate: calc(var(--catalog-active, 0) * 100%) 0;
+          top: 3px;
+          left: 3px;
+          border-radius: calc(var(--cft-radius) - 3px);
+          translate: calc(var(--catalog-active, 0) * calc(100% + 2px)) 0;
           transition: translate var(--cft-speed) var(--cft-ease);
         }
 
@@ -103,29 +114,36 @@ function FilterTabs({
           height: 100%;
           display: grid;
           place-items: center;
-          border-radius: calc(var(--cft-radius) - var(--cft-border));
-          color: hsl(0 0% 10% / 0.45);
+          border-radius: calc(var(--cft-radius) - 4px);
+          color: var(--cft-text-inactive);
           font-size: 11px;
-          font-weight: 500;
+          font-weight: 600;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.08em;
           white-space: nowrap;
-          transition: color var(--cft-speed) ease, background var(--cft-speed) ease;
+          transition: color var(--cft-speed) ease;
           user-select: none;
+          position: relative;
+          z-index: 1;
         }
 
         .catalog-filter-tab-label--active {
-          color: hsl(0 0% 10%);
+          color: var(--cft-text-active);
         }
 
-        .catalog-filter-tab-label:not(.catalog-filter-tab-label--active):hover {
-          background: hsl(0 0% 94%);
-          color: hsl(0 0% 10% / 0.7);
+        /* dark mode overrides */
+        html.dark .catalog-filter-tabs {
+          --cft-bg: hsl(0 0% 10%);
+          --cft-border-color: hsl(0 0% 18%);
+          --cft-indicator: hsl(0 0% 17%);
+          --cft-indicator-shadow: 0 1px 4px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+          --cft-text-inactive: hsl(0 0% 48%);
+          --cft-text-active: hsl(0 0% 95%);
         }
 
-        /* focus-visible ring on the hidden input bubbles up via :has */
+        /* focus-visible ring */
         .catalog-filter-tabs:has(:focus-visible)::after {
-          outline: 2px solid #18181b;
+          outline: 2px solid currentColor;
           outline-offset: 2px;
         }
       `}</style>
