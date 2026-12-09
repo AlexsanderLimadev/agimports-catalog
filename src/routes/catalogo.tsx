@@ -131,16 +131,6 @@ function FilterTabs({
           color: var(--cft-text-active);
         }
 
-        /* dark mode overrides */
-        html.dark .catalog-filter-tabs {
-          --cft-bg: hsl(0 0% 10%);
-          --cft-border-color: hsl(0 0% 18%);
-          --cft-indicator: hsl(0 0% 17%);
-          --cft-indicator-shadow: 0 1px 4px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
-          --cft-text-inactive: hsl(0 0% 48%);
-          --cft-text-active: hsl(0 0% 95%);
-        }
-
         /* focus-visible ring */
         .catalog-filter-tabs:has(:focus-visible)::after {
           outline: 2px solid currentColor;

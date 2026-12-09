@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, Instagram, Menu, Moon, ShoppingBag, Sun } from "lucide-react";
+import { Heart, Instagram, Menu, ShoppingBag } from "lucide-react";
 import { MobileMenu } from "./MobileMenu";
 import { Container } from "@/components/ui/Container";
 import { INSTAGRAM_URL, NAV_LINKS, STORE_NAME } from "@/lib/constants";
@@ -8,7 +8,6 @@ import { DIRECT_URL } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { useFavorites } from "@/context/FavoritesContext";
-import { useTheme } from "@/context/ThemeContext";
 import mark from "@/assets/ag-imports-mark.png";
 
 export function Navbar() {
@@ -16,7 +15,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { totalItems, openCart } = useQuoteCart();
   const { favoritesCount, openFavorites } = useFavorites();
-  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -90,19 +88,6 @@ export function Navbar() {
               Direct
             </a>
 
-            {/* Botão Dark Mode Desktop */}
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={theme === "dark" ? "Mudar para modo claro" : "Mudar para modo escuro"}
-              className="text-muted-foreground transition-colors duration-200 hover:text-foreground"
-            >
-              {theme === "dark"
-                ? <Sun aria-hidden="true" className="size-4" strokeWidth={1.5} />
-                : <Moon aria-hidden="true" className="size-4" strokeWidth={1.5} />
-              }
-            </button>
-
             {/* Botão de Favoritos no Desktop */}
             <button
               type="button"
@@ -141,20 +126,8 @@ export function Navbar() {
             </button>
           </nav>
 
-          {/* Ações Mobile: Dark Mode + Favoritos + Sacola + Menu */}
+          {/* Ações Mobile: Favoritos + Sacola + Menu */}
           <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={theme === "dark" ? "Mudar para modo claro" : "Mudar para modo escuro"}
-              className="p-2 text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {theme === "dark"
-                ? <Sun aria-hidden="true" className="size-[18px]" strokeWidth={1.5} />
-                : <Moon aria-hidden="true" className="size-[18px]" strokeWidth={1.5} />
-              }
-            </button>
-
             <button
               type="button"
               onClick={openFavorites}
